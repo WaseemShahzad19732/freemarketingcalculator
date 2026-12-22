@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import FAQ from '../../components/FAQ.astro';
 
 const slug        = 'blog/what-is-a-good-marketing-roi';
-const title       = 'What Is a Good Marketing ROI? Benchmarks by Channel (2026)';
-const description = 'A 5:1 revenue return equals 400% basic marketing ROI. Compare channel benchmarks, understand break-even and include gross margin and full costs.';
+const title       = 'What Is a Good Marketing ROI? Averages by Channel (2026)';
+const description = 'A good marketing ROI is 5:1, or 400%. See average ROI by channel, from 748% for B2B SEO to 36% for paid search, plus targets for 8 industries.';
 const published   = 'July 7, 2026';
-const updated     = 'October 21, 2026';
-const updatedISO  = '2026-10-21';
+const updated     = 'December 22, 2026';
+const updatedISO  = '2026-12-22';
 const readTime    = '6 min read';
 
 const channelBenchmarks = [
@@ -232,18 +232,88 @@ const breadcrumbSchema = {
           ceiling of each channel is structurally different.
         </p>
 
+        <!-- NAMED STUDIES -->
+        <section class="bench-section" aria-labelledby="named-studies-heading" style="margin-top: var(--space-10);">
+          <h2 id="named-studies-heading">What Is the Average ROI for Marketing Campaigns?</h2>
+          <span class="bench-date">Data: Q1 2020 to Q4 2025</span>
+          <p>
+            There is no single average ROI for marketing campaigns, because the result depends on the channel.
+            First Page Sage's client data for 2020 to 2025 reports a 748% average ROI for B2B SEO, 261% for B2B email
+            and 36% for B2B paid search, and Litmus reported a 38:1 email return in 2018. Studies differ in
+            definitions, samples and attribution, so compare channels within one study rather than across studies.
+          </p>
+          <div class="bench-table-wrap">
+            <table class="bench-table">
+              <caption class="sr-only">Marketing ROI by channel, B2B and B2C, First Page Sage 2020 to 2025</caption>
+              <thead>
+                <tr><th scope="col">Channel</th><th scope="col">B2B ROI</th><th scope="col">B2C ROI</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>SEO</td><td><strong>748%</strong></td><td>721%</td></tr>
+                <tr style="background: var(--off-white)"><td>Webinars</td><td><strong>430%</strong></td><td>113%</td></tr>
+                <tr><td>Email marketing</td><td><strong>261%</strong></td><td>298%</td></tr>
+                <tr style="background: var(--off-white)"><td>LinkedIn (paid)</td><td><strong>229%</strong></td><td>57%</td></tr>
+                <tr><td>Influencer marketing</td><td><strong>206%</strong></td><td>689%</td></tr>
+                <tr style="background: var(--off-white)"><td>LinkedIn (organic)</td><td><strong>192%</strong></td><td>88%</td></tr>
+                <tr><td>Facebook ads</td><td><strong>87%</strong></td><td>443%</td></tr>
+                <tr style="background: var(--off-white)"><td>Online PR</td><td><strong>62%</strong></td><td>156%</td></tr>
+                <tr><td>SEM / PPC</td><td><strong>36%</strong></td><td>24%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bench-source">
+            Method: <a href="https://firstpagesage.com/seo-blog/marketing-roi-by-channel/" rel="noopener">First Page Sage, Marketing ROI by Channel</a>
+            draws on client campaigns in more than 25 B2B and B2C industries (average campaign length 2.7 years),
+            includes a channel only when at least 8 clients supplied data, and credits 60% of each conversion to the
+            first-touch channel with the rest split evenly across other channels. Its worked example divides revenue by
+            spend, so the percentages appear to be gross revenue-to-spend ratios rather than the net ROI formula used
+            in this guide. Email: <a href="https://www.litmus.com/press/litmus-research-finds-email-marketing-roi-is-38-to-1" rel="noopener">Litmus, press release of October 11, 2018</a>,
+            based on data from nearly 400 marketers worldwide. Both are agency or vendor data, not audited market-wide averages.
+          </p>
+        </section>
+
+        <!-- BEST CHANNELS -->
+        <section class="bench-section" aria-labelledby="best-channels-heading" style="margin-top: var(--space-10);">
+          <h2 id="best-channels-heading">Which Marketing Channels Have the Best ROI?</h2>
+          <p>
+            SEO has the best marketing ROI in First Page Sage's 2020 to 2025 client data, at 748% for B2B and 721% for B2C.
+            The runners-up depend on who you sell to: webinars and email follow for B2B, while influencer marketing and
+            Facebook ads follow for B2C.
+          </p>
+          <div class="bench-table-wrap" style="margin-bottom: var(--space-4);">
+            <table class="bench-table">
+              <caption class="sr-only">Top five marketing channels by ROI for B2B and B2C, First Page Sage 2020 to 2025</caption>
+              <thead>
+                <tr><th scope="col">Rank</th><th scope="col">B2B</th><th scope="col">B2C</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>SEO (748%)</td><td>SEO (721%)</td></tr>
+                <tr style="background: var(--off-white)"><td>2</td><td>Webinars (430%)</td><td>Influencer marketing (689%)</td></tr>
+                <tr><td>3</td><td>Email marketing (261%)</td><td>Facebook ads (443%)</td></tr>
+                <tr style="background: var(--off-white)"><td>4</td><td>LinkedIn, paid (229%)</td><td>Email marketing (298%)</td></tr>
+                <tr><td>5</td><td>Influencer marketing (206%)</td><td>Online PR (156%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            First Page Sage is an SEO agency reporting on its own clients, so treat the order as one dataset rather than a market
+            ranking. SEO also takes months to pay back. A business that needs sales this quarter may still choose paid search,
+            despite its lower reported ROI.
+          </p>
+        </section>
+
         <!-- CHANNEL BENCHMARK TABLE -->
         <section class="bench-section" aria-labelledby="channel-bench-heading">
           <h2 id="channel-bench-heading">Marketing ROI Planning Ranges by Channel — 2026</h2>
-          <span class="bench-date">Updated October 2026</span>
+          <span class="bench-date">Updated December 2026</span>
           <div class="bench-table-wrap">
             <table class="bench-table">
-              <caption class="sr-only">Average marketing ROI by channel, 2026</caption>
+              <caption class="sr-only">Illustrative marketing ROI planning figures by channel, 2026</caption>
               <thead>
                 <tr>
                   <th scope="col">Channel</th>
-                  <th scope="col">Average ROI</th>
-                  <th scope="col">Typical Range</th>
+                  <th scope="col">Planning Figure</th>
+                  <th scope="col">Planning Range</th>
                   <th scope="col">Key Consideration</th>
                 </tr>
               </thead>
@@ -261,45 +331,8 @@ const breadcrumbSchema = {
           </div>
           <p class="bench-source">
             These ranges are illustrative planning targets for comparison, not survey results.
-            Figures from named studies, with their methods, follow in the next section.
-          </p>
-        </section>
-
-        <!-- NAMED STUDIES -->
-        <section class="bench-section" aria-labelledby="named-studies-heading" style="margin-top: var(--space-10);">
-          <h2 id="named-studies-heading">Marketing ROI by Channel From Named Studies</h2>
-          <span class="bench-date">Data: Q1 2020 to Q4 2025</span>
-          <p>
-            First Page Sage's client data for 2020 to 2025 reports a 748% average ROI for B2B SEO, 261% for B2B email
-            and 36% for B2B paid search, and Litmus reported a 38:1 email return in 2018. Studies differ in
-            definitions, samples and attribution, so compare channels within one study rather than across studies.
-          </p>
-          <div class="bench-table-wrap">
-            <table class="bench-table">
-              <caption class="sr-only">Marketing ROI by channel, B2B and B2C, First Page Sage 2020 to 2025</caption>
-              <thead>
-                <tr><th scope="col">Channel</th><th scope="col">B2B ROI</th><th scope="col">B2C ROI</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>SEO</td><td><strong>748%</strong></td><td>721%</td></tr>
-                <tr style="background: var(--off-white)"><td>Webinars</td><td><strong>430%</strong></td><td>113%</td></tr>
-                <tr><td>Email marketing</td><td><strong>261%</strong></td><td>298%</td></tr>
-                <tr style="background: var(--off-white)"><td>LinkedIn (paid)</td><td><strong>229%</strong></td><td>57%</td></tr>
-                <tr><td>Influencer marketing</td><td><strong>206%</strong></td><td>689%</td></tr>
-                <tr style="background: var(--off-white)"><td>Facebook ads</td><td><strong>87%</strong></td><td>443%</td></tr>
-                <tr><td>Online PR</td><td><strong>62%</strong></td><td>156%</td></tr>
-                <tr style="background: var(--off-white)"><td>SEM / PPC</td><td><strong>36%</strong></td><td>24%</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="bench-source">
-            Method: <a href="https://firstpagesage.com/seo-blog/marketing-roi-by-channel/" rel="noopener">First Page Sage, Marketing ROI by Channel</a>
-            draws on client campaigns in more than 25 B2B and B2C industries (average campaign length 2.7 years),
-            includes a channel only when at least 8 clients supplied data, and credits 60% of each conversion to the
-            first-touch channel with the rest split evenly across other channels. Its worked example divides revenue by
-            spend, so the percentages appear to be gross revenue-to-spend ratios rather than the net ROI formula used
-            in this guide. Email: <a href="https://www.litmus.com/press/litmus-research-finds-email-marketing-roi-is-38-to-1" rel="noopener">Litmus, press release of October 11, 2018</a>,
-            based on data from nearly 400 marketers worldwide. Both are agency or vendor data, not audited market-wide averages.
+            They can differ widely from the measured figures in the named-study table above: paid search is planned
+            at 200% here, while First Page Sage reports 36% for B2B. Use the study figures when you need a source to cite.
           </p>
         </section>
 
@@ -374,15 +407,15 @@ const breadcrumbSchema = {
           <p class="formula-title">Formula 2 — Gross Profit ROI (more accurate for product businesses)</p>
           <p class="formula-text">ROI = ((Revenue × Gross Margin %) − Marketing Spend) ÷ Marketing Spend × 100</p>
           <div class="formula-example">
-            <strong>Example:</strong> $200,000 revenue, 60% gross margin, $50,000 marketing spend.
-            (($200,000 × 60%) − $50,000) ÷ $50,000 × 100 =
-            ($120,000 − $50,000) ÷ $50,000 × 100 = <strong>140% gross-profit ROI</strong>
+            <strong>Example:</strong> The same campaign with a 60% gross margin.
+            (($50,000 × 60%) − $10,000) ÷ $10,000 × 100 =
+            ($30,000 − $10,000) ÷ $10,000 × 100 = <strong>200% gross-profit ROI</strong>
           </div>
         </div>
 
         <p>
           Notice how the same campaign goes from looking like a strong performer (400% basic ROMI)
-          to a modest one (140% gross-profit ROI) once you account for the cost of goods.
+          to a more modest one (200% gross-profit ROI) once you account for the cost of goods.
           This is why gross-profit ROI gives a more honest picture — especially for eCommerce
           and physical product businesses with margins below 60%.
         </p>
@@ -503,8 +536,9 @@ const breadcrumbSchema = {
           <nav aria-label="Article table of contents">
             <ul class="toc-list">
               <li><a href="#article-h1">What Is a Good ROI?</a></li>
-              <li><a href="#channel-bench-heading">ROI by Channel</a></li>
-              <li><a href="#named-studies-heading">Named Studies</a></li>
+              <li><a href="#named-studies-heading">Average ROI</a></li>
+              <li><a href="#best-channels-heading">Best ROI Channels</a></li>
+              <li><a href="#channel-bench-heading">Planning Ranges</a></li>
               <li><a href="#industry-bench-heading">ROI by Industry</a></li>
               <li><a href="#faq-section">FAQ</a></li>
             </ul>

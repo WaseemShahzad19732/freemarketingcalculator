@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
 
 const slug        = 'marketing-budget-calculator';
-const title       = 'Marketing Budget Calculator — Free Online Tool (2026)';
-const description = 'Free marketing budget calculator — enter your revenue and industry to get an instant budget recommendation with 9-sector benchmarks and channel allocation breakdown.';
+const title       = 'Marketing Budget Calculator: Free Online Tool by Industry (2026)';
+const description = 'Free online marketing budget calculator. Enter revenue and industry to get your yearly and monthly budget, plus a split across ads, SEO, events and tools.';
 
 // ── Industry planning benchmarks used by the calculator (planning ranges, not survey results) ──
 const industries = [
@@ -18,6 +18,21 @@ const industries = [
   { name: 'Manufacturing',          pct: 4,  range: '2–6%',   notes: 'Lower % vs. B2C'      },
   { name: 'Industrial / Engineering', pct: 3, range: '1–5%', notes: 'Relationship-driven'   },
 ];
+
+// ── Starting split shown with the result. Each share sits inside the planning ranges
+//    in "How to Split Your Marketing Budget"; they are not survey results and sum to 100. ──
+const channelSplit = [
+  { name: 'Paid advertising',   pct: 40 },
+  { name: 'Content and SEO',    pct: 20 },
+  { name: 'Events',             pct: 15 },
+  { name: 'Tools',              pct: 15 },
+  { name: 'Brand and creative', pct: 10 },
+];
+
+// ── Annual budget at common revenue levels ──
+const revenueLevels = [500000, 1000000, 2000000, 5000000, 10000000, 25000000];
+const budgetShares  = [5, 7.8, 10, 15];
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 
 const faqItems = [
   {
@@ -65,8 +80,8 @@ const webAppSchema = {
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
   "creator": { "@id": "https://freemarketingcalculator.com/#org" },
   "url": "https://freemarketingcalculator.com/marketing-budget-calculator/",
-  "description": "Free marketing budget calculator with industry benchmarks for B2B, SaaS, retail, manufacturing, and 8 more sectors.",
-  "featureList": ["Free to use", "No signup required", "12 industry benchmarks", "Google Sheets download"]
+  "description": "Free marketing budget calculator with industry benchmarks for B2B, SaaS, retail, manufacturing, and other sectors (9 in total).",
+  "featureList": ["Free to use", "No signup required", "9 industry benchmarks", "Channel split of the budget", "Google Sheets download"]
 };
 
 const faqSchema = {
@@ -117,13 +132,14 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
       <p class="citation">
         Enter your annual revenue and industry to get a recommended
         marketing budget as a percentage of revenue, with benchmarks
-        across 9 industry sectors. Instant results, no signup.
+        across 9 industry sectors and a suggested split by channel.
+        Instant results, no signup.
       </p>
 
       <div class="meta-badges">
         <span class="badge">✓ Free forever</span>
         <span class="badge">✓ No email required</span>
-        <span class="badge">✓ Updated October 2026</span>
+        <span class="badge">✓ Updated December 2026</span>
       </div>
       <a href="#calculator" class="btn-hero-cta">Start Calculating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </div>
@@ -228,6 +244,15 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
           </div>
 
           <div class="result-verdict" id="result-verdict" aria-live="polite"></div>
+
+          <div class="budget-split">
+            <p class="result-panel__label" id="split-label">Starting split by channel, per year</p>
+            <dl aria-labelledby="split-label">
+              {channelSplit.map(row => (
+                <div><dt>{row.name} ({row.pct}%)</dt><dd data-split={row.pct}>$0</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
 
       </div><!-- /.calc-card__body -->
@@ -309,6 +334,31 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
         published survey. Compare them with the survey averages in the next section, and note that actual spend
         varies by company size, growth stage and competitive landscape.
       </p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="revenue-heading">
+      <h2 id="revenue-heading">How Much Should You Spend on Marketing by Revenue?</h2>
+      <p style="color: var(--text-mid); margin: var(--space-2) 0 var(--space-4);">A company with $2 million in revenue would spend $156,000 a year on marketing at the 7.8% average in Gartner's 2026 CMO Spend Survey. The table shows the annual budget at four shares of revenue, so you can compare a cautious plan with a growth plan.</p>
+      <div class="bench-table-wrap">
+        <table class="bench-table">
+          <caption class="sr-only">Annual marketing budget by company revenue at 5%, 7.8%, 10% and 15% of revenue</caption>
+          <thead>
+            <tr>
+              <th scope="col">Annual Revenue</th>
+              {budgetShares.map(p => <th scope="col">{p}%{p === 7.8 ? ' (Gartner average)' : ''}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {revenueLevels.map(r => (
+              <tr>
+                <td><strong>{usd(r)}</strong></td>
+                {budgetShares.map(p => <td>{usd(r * p / 100)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-source">Calculated as revenue × share. Divide by 12 for a monthly budget. To plan only the online part, use the <a href="/digital-marketing-budget-calculator/">Digital Marketing Budget Calculator</a>.</p>
     </section>
 
     <section class="bench-section" aria-labelledby="survey-heading">
@@ -397,6 +447,14 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
         <strong>10–15% tools and marketing technology</strong>,
         and <strong>10% brand and creative production</strong>.
         These are planning splits rather than survey results, so adjust them to your primary customer acquisition channel.
+        The calculator applies one split from inside these ranges: 40% ads, 20% content and SEO, 15% events, 15% tools and 10% brand.
+      </p>
+
+      <h2 id="rule-70-20-10">What Is the 70/20/10 Rule for a Marketing Budget?</h2>
+      <p>
+        The 70/20/10 rule puts 70% of a marketing budget into channels that already work, 20% into newer channels that
+        show promise, and 10% into experiments. It is a rule of thumb for managing risk, not a survey benchmark.
+        On a $140,000 budget, that is $98,000 for proven channels, $28,000 for growing ones and $14,000 for tests.
       </p>
     </section>
 
@@ -462,6 +520,14 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
   </div><!-- /.container -->
 
 </Base>
+
+<style>
+  .budget-split { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid rgba(255, 255, 255, .15); }
+  .budget-split dl { margin: var(--s-2) 0 0; }
+  .budget-split dl > div { display: flex; justify-content: space-between; gap: var(--s-3); padding: var(--s-1) 0; font-size: 14px; }
+  .budget-split dt { color: var(--c-on-panel-muted); }
+  .budget-split dd { margin: 0; font-weight: 700; color: var(--c-on-panel); font-variant-numeric: tabular-nums; }
+</style>
 
 <!-- ═══ CALCULATOR JAVASCRIPT ═══ -->
 <!--
@@ -537,6 +603,9 @@ import { validateCalculator } from '../scripts/calc-validation.js';
     resultPct.textContent     = finalPct.toFixed(1) + '%';
     resultWeekly.textContent  = formatCurrency(weekly);
     resultVerdict.textContent = getVerdict(finalPct);
+    resultPanel.querySelectorAll('[data-split]').forEach(el => {
+      el.textContent = formatCurrency(annualBudget * Number(el.dataset.split) / 100);
+    });
 
     resultPanel.classList.add('visible');
     resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

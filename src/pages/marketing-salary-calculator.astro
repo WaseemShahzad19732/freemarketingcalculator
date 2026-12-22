@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
 
 const slug        = 'marketing-salary-calculator';
-const title       = 'Marketing Salary Calculator — By Role, Level and Location 2026';
-const description = 'Marketing salary calculator by role, level and US city, with a marketing manager salary comparison by city and the BLS median pay. Free, no signup.';
+const title       = 'Marketing Salary Calculator 2026: Pay by Role, Level and City';
+const description = 'Marketing salary calculator for 10 roles, 5 levels and 8 US cities. See what to ask for, and compare with the $166,790 BLS median for marketing managers.';
 
 // Salary data: [entry, mid, senior, director, exec] in $K
 const salaryData: Record<string, number[]> = {
@@ -45,6 +45,8 @@ const faqItems = [
   { q: 'How much does a CMO make?', a: 'This calculator estimates a CMO base salary between $150,000 for an entry-tier title and $350,000 for an executive-tier title at the national average. Total compensation for chief marketing officers usually includes bonuses and equity, which the calculator excludes. Company size and industry drive the largest differences.' },
   { q: 'What is the highest paying marketing job?', a: 'CMO and VP of Marketing are the highest-paid roles in this calculator, with executive-tier CMO base salary estimated at $350,000 and VP of Marketing at $250,000. Marketing director and product marketing manager roles follow. Equity at technology companies can raise total compensation well above base salary.' },
   { q: 'How much do digital marketing specialists earn?', a: 'This calculator estimates specialist base salaries from $45,000 for an entry-level email marketing specialist to $118,000 for an executive-tier SEO specialist. Mid-level SEO specialists are estimated at $63,000 and mid-level paid media managers at $68,000. Specialisation, seniority and city shift the result.' },
+  { q: 'What is a mid-level marketing salary?', a: 'This calculator estimates mid-level base salaries (3 to 5 years) from $58,000 for an email marketing specialist to $85,000 for a product marketing manager at the US national average, not counting director, VP and CMO titles. A mid-level marketing manager is estimated at $72,000. These are planning estimates, and city, company size and industry move them up or down.' },
+  { q: 'What is the monthly salary of a marketing manager?', a: 'The BLS median of $166,790 a year for marketing managers works out to about $13,899 a month before tax. This calculator estimates a mid-level marketing manager at $72,000 a year, or $6,000 a month. The gap comes from scope: the BLS figure covers the whole managerial occupation, while the calculator estimate is for 3 to 5 years of experience.' },
   { q: 'How does marketing manager salary compare by city?', a: 'In this calculator, a mid-level marketing manager earns an estimated $104,000 in San Francisco, $97,000 in New York, $72,000 at the US national average and $68,000 fully remote. The city multipliers run from 1.45 for San Francisco to 0.95 for remote roles. The marketing manager salary comparison table on this page lists all ten markets with low, midpoint and high estimates.' },
   { q: 'How does this calculator estimate salary?', a: 'The calculator takes a base salary for the chosen role and seniority level, multiplies it by a location factor, and then shows a low estimate at 85% and a high estimate at 118% of that midpoint. The results are base-salary estimates and exclude bonuses, equity and benefits. They are planning figures, not survey results.' },
   { q: 'Is the BLS marketing manager median the same as this calculator?', a: 'No. The BLS median of $166,790 for marketing managers comes from the Occupational Employment and Wage Statistics programme for May 2025, while the calculator uses its own role-by-level estimates and city multipliers. The two differ in scope and method, so the BLS figure and the calculator output should not be averaged together.' },
@@ -72,7 +74,7 @@ const locationJSON = JSON.stringify(locationMult);
       <h1 id="page-h1">Marketing Salary Calculator</h1>
       <p class="citation">Estimates marketing salary range by role, seniority level and US location, with a marketing manager salary comparison across 10 US markets. The U.S. Bureau of Labor Statistics reports a $166,790 median for marketing managers (May 2025).</p>
       <div class="meta-badges">
-        <span class="badge">🔄 Updated October 2026</span>
+        <span class="badge">🔄 Updated December 2026</span>
         <span class="badge">✓ 10 roles covered</span>
         <span class="badge">✓ City-level adjustments</span>
         <span class="badge">✓ No signup</span>
