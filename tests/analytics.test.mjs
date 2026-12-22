@@ -75,6 +75,13 @@ test('localhost and preview hosts send no analytics events', () => {
   }
 });
 
+test('audit offer events carry no form values', () => {
+  const h = harness();
+  h.listeners['audit-offer-view'](); h.listeners['audit-request-sent']();
+  assert.deepEqual(h.calls.map(c => c[1]), ['audit_offer_view', 'audit_request_sent']);
+  for (const call of h.calls) assert.deepEqual(Object.keys(call[2]).sort(), ['calculator', 'debug_mode']);
+});
+
 test('share and print are tracked after the successful utility action', () => {
   const h = harness();
   h.listeners['calculator-share'](); h.listeners['calculator-print']();

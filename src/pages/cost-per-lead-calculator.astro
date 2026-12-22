@@ -1,6 +1,7 @@
 ---
 import CalculatorPage from '../components/CalculatorPage.astro';
 import CampaignCalculator from '../components/CampaignCalculator.astro';
+import AuditOffer from '../components/AuditOffer.astro';
 const faqs = [
   { q: 'What is the cost-per-lead formula?', a: 'CPL equals the matching lead-generation cost divided by recorded leads. For example, $3,600 spent to generate 120 leads gives a $30 CPL. State whether the cost is media-only or fully loaded and whether leads are raw or qualified.' },
   { q: 'How do I plan a lead-generation budget?', a: 'Multiply target CPL by the lead target. A $30 CPL and 200 leads imply $6,000 if that average cost is maintained. Budget divided by assumed CPL estimates lead volume; the within-budget mode rounds that modeled count down to whole leads.' },
@@ -12,6 +13,7 @@ const faqs = [
 ---
 <CalculatorPage slug="cost-per-lead-calculator" title="Cost Per Lead Calculator: CPL, Budget & Lead Targets" description="Calculate CPL from campaign cost and leads, budget for a lead target, or leads within a budget. Includes raw versus qualified leads, cost scope and examples." name="Cost Per Lead Calculator" intro="Calculate your cost per lead, or plan spend and lead volume at an assumed CPL. Declare the cost scope and lead definition before comparing campaigns." badges={['3 calculation modes', 'Lead quality explained', 'No signup']} faqs={faqs} features={['CPL from cost and leads', 'Budget for a lead target', 'Modeled whole leads within a budget']}>
   <CampaignCalculator kind="cpl" />
+  <AuditOffer calculator="cost-per-lead-calculator" heading="Want to lower your cost per lead?" text="Leads from organic search have no cost per click. Find out what is holding your website back in Google." />
   <section class="bench-section" aria-labelledby="cpl-formula">
     <h2 id="cpl-formula">Cost Per Lead Formula</h2>
     <div class="definition-box"><p><strong>CPL = matching lead-generation cost ÷ recorded leads</strong></p><p>$3,600 ÷ 120 leads = <strong>$30 per lead</strong>.</p></div>
