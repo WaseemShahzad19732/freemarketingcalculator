@@ -3,12 +3,17 @@ import Base from '../../layouts/Base.astro';
 import FAQ from '../../components/FAQ.astro';
 
 const slug = "blog/inbound-marketing-cost";
-const title = "Inbound Marketing Cost: 2026 Pricing by Model and Channel";
-const description = "Build an inbound marketing budget with software, labour, agency fees, distribution and setup. See a transparent six-month cost example and sourced agency ranges.";
+const title = "Inbound Marketing Cost: 2026 Pricing and Packages";
+const description = "Inbound marketing costs $5,000 to $20,000 a month at a US agency. Compare three packages from $2,750 a month, with pricing for content, SEO, PPC and software.";
 const published = 'October 8, 2026';
+const updated = 'December 23, 2026';
 const readTime = "7 min read";
 
 const faqItems = [
+  {
+    "q": "What is included in an inbound marketing package?",
+    "a": "A core inbound marketing package covers content, SEO, PPC management and lead nurturing, at about $8,750 a month when Protocol 80's component prices are added up. A lean package of SEO, social and PPC starts at about $2,750 a month, and a full package with multimedia reaches about $18,250. Software, website work and extra ad spend are usually billed separately."
+  },
   {
     "q": "How much does inbound marketing cost per month?",
     "a": "A full-service US inbound agency retainer costs about $5,000 to $20,000 a month, according to Protocol 80. A basic UK package costs about £4,500 to £6,500 a month, according to Axon Garside. Costs rise with channel count, content volume and agency size."
@@ -43,7 +48,7 @@ const faqItems = [
   }
 ];
 
-const articleSchema = { "@type": "Article", "headline": title, "description": description, "datePublished": "2026-10-08", "dateModified": "2026-10-22", "author": { "@type": "Person", "name": "Waseem Shahzad", "url": "https://freemarketingcalculator.com/about/" }, "publisher": { "@id": "https://freemarketingcalculator.com/#org" }, "mainEntityOfPage": `https://freemarketingcalculator.com/${slug}/` };
+const articleSchema = { "@type": "Article", "headline": title, "description": description, "datePublished": "2026-10-08", "dateModified": "2026-12-23", "author": { "@type": "Person", "name": "Waseem Shahzad", "url": "https://freemarketingcalculator.com/about/" }, "publisher": { "@id": "https://freemarketingcalculator.com/#org" }, "mainEntityOfPage": `https://freemarketingcalculator.com/${slug}/` };
 const faqSchema = { "@type": "FAQPage", "mainEntity": faqItems.map(i => ({ "@type": "Question", "name": i.q, "acceptedAnswer": { "@type": "Answer", "text": i.a } })) };
 const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://freemarketingcalculator.com/" },
@@ -57,7 +62,7 @@ const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
       <p class="eyebrow">Budget Planning · {readTime}</p>
       <h1 id="art-h1">How Much Does Inbound Marketing Cost?</h1>
       <p class="citation">Inbound marketing costs about $5,000 to $20,000 a month for a full-service US agency, according to Protocol 80, and about £4,500 to £6,500 a month for a basic UK package, according to Axon Garside. Cost depends on channels, content volume and who does the work.</p>
-      <div class="meta-badges"><span class="badge">📅 {published}</span><span class="badge">✓ {readTime}</span></div>
+      <div class="meta-badges"><span class="badge">📅 {published}</span><span class="badge">🔄 Updated {updated}</span><span class="badge">✓ {readTime}</span></div>
       <a href="/inbound-marketing-calculator/" class="btn-hero-cta">Open the Inbound Marketing Calculator <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
     </div>
   </section>
@@ -88,7 +93,21 @@ const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
               </tbody>
           </table>
         </div>
-        <p class="bench-source">Protocol 80's page carries a 2024 copyright and was first published in 2016; Axon Garside's figures are in pounds. Treat both as indicative, not fixed quotes.</p>
+        <p class="bench-source">Protocol 80's page is dated February 16, 2026; Axon Garside's figures are in pounds. Treat both as indicative, not fixed quotes.</p>
+
+        <h2 id="packages">Inbound Marketing Packages Compared: Lean, Core and Full</h2>
+        <p>Inbound marketing packages run from about $2,750 a month for a lean programme to about $18,250 for a full one, based on adding up Protocol 80's component prices. The totals are sums of the <a href="#components">component prices below</a>, not quotes, and exclude software and ad spend beyond the stated minimum.</p>
+        <div class="bench-table-wrap" style="margin: var(--space-4) 0;">
+          <table class="bench-table">
+            <thead><tr><th scope="col">Package</th><th scope="col">What it covers</th><th scope="col">Illustrative monthly total</th></tr></thead>
+            <tbody>
+              <tr><td>Lean</td><td>SEO ($750), social ($500), PPC management ($1,000) and minimum ad budget ($500)</td><td><strong>$2,750</strong></td></tr>
+              <tr style="background:var(--off-white)"><td>Core</td><td>Content ($5,000), SEO ($750), PPC management ($1,000) and lead nurturing at the low end ($2,000)</td><td><strong>$8,750</strong></td></tr>
+              <tr><td>Full</td><td>All components: content, multimedia, SEO, PPC and ad budget, social and nurturing at the high end</td><td><strong>$18,250</strong></td></tr>
+              </tbody>
+          </table>
+        </div>
+        <p>Agencies name and bundle packages differently, so compare quotes line by line rather than by package name. The Core package lands inside Protocol 80's $5,000 to $20,000 agency range, and the Full package sits near the top of it.</p>
 
         <section aria-labelledby="cost-model">
           <h2 id="cost-model">Build a Fully Loaded Inbound Cost Model</h2>
@@ -139,20 +158,6 @@ const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
         <p>Inbound software adds a platform fee on top of agency or staff costs. HubSpot's published Marketing Hub pricing starts at $800 a month for Professional and $3,600 a month for Enterprise, each with a one-time onboarding fee of $3,000 and $7,000 respectively. A free tier is available for basic forms and email.</p>
         <p>Lower-cost email and CRM tools can replace a full platform for smaller programmes. The right choice depends on how many contacts and workflows the programme runs; see the <a href="/blog/marketing-automation-roi/">marketing automation ROI guide</a> for a payback check before committing to a tier.</p>
 
-        <h2 id="budgets">Three Inbound Marketing Budgets Compared</h2>
-        <p>Adding the cited component figures gives three illustrative monthly budgets, from a lean programme at about $2,750 to a full programme at about $18,250. The totals are sums of the figures above, not quotes, and exclude software and ad spend beyond the stated minimum.</p>
-        <div class="bench-table-wrap" style="margin: var(--space-4) 0;">
-          <table class="bench-table">
-            <thead><tr><th scope="col">Budget</th><th scope="col">What it covers</th><th scope="col">Illustrative monthly total</th></tr></thead>
-            <tbody>
-              <tr><td>Lean</td><td>SEO ($750), social ($500), PPC management ($1,000) and minimum ad budget ($500)</td><td><strong>$2,750</strong></td></tr>
-              <tr style="background:var(--off-white)"><td>Core</td><td>Content ($5,000), SEO ($750), PPC management ($1,000) and lead nurturing at the low end ($2,000)</td><td><strong>$8,750</strong></td></tr>
-              <tr><td>Full</td><td>All components: content, multimedia, SEO, PPC and ad budget, social and nurturing at the high end</td><td><strong>$18,250</strong></td></tr>
-              </tbody>
-          </table>
-        </div>
-        <p>The Core budget lands inside Protocol 80's $5,000 to $20,000 agency range, and the Full budget sits near the top of it.</p>
-
         <h2 id="agency-vs-inhouse">Agency, Freelancer or In-House?</h2>
         <p>An agency retainer bundles strategy, content and reporting into one monthly fee, while freelancers and in-house hires split those costs across several contracts. Gartner's 2026 CMO Spend Survey found labour averages 24.5% of marketing budgets, up from 21.9% the year before, so staffing is already the largest controllable cost for many teams.</p>
         <p>Agencies suit teams that need several skills at once and cannot yet justify full-time hires. In-house suits programmes with steady volume and enough work to keep specialists busy. Freelancers fit a single channel such as SEO or content, where scope is clear.</p>
@@ -191,10 +196,10 @@ const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
       <aside class="article-sidebar">
         <div class="toc-box"><p class="toc-title">In this article</p><nav><ul class="toc-list">
           <li><a href="#answer">Short Answer</a></li>
+          <li><a href="#packages">Packages</a></li>
           <li><a href="#cost-model">Fully Loaded Cost Model</a></li><li><a href="#components">By Component</a></li>
           <li><a href="#uk">UK Retainers</a></li>
           <li><a href="#software">Software</a></li>
-          <li><a href="#budgets">Sample Budgets</a></li>
           <li><a href="#agency-vs-inhouse">Agency vs In-House</a></li>
           <li><a href="#budget-check">Check Your Budget</a></li>
           <li><a href="#faq-section">FAQ</a></li>

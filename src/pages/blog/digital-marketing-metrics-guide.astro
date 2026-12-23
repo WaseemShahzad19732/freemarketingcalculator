@@ -4,10 +4,10 @@ import FAQ from '../../components/FAQ.astro';
 
 const slug      = 'blog/digital-marketing-metrics-guide';
 const title     = 'Digital Marketing Metrics: CPM, CPC, CTR, ROAS, CPA (2026)';
-const description = 'CPM, CPC, CTR, ROAS, CPA — every digital marketing metric explained in plain English. Formulas, 2026 benchmarks, and when to use each one.';
+const description = 'CPM, CPC, CTR, CPA and ROAS explained: full forms, formulas and one worked example. See how CTR changes CPC, ROAS vs CPA, and typical ranges by platform.';
 const published = 'July 7, 2026';
 const readTime  = '8 min read';
-const updated   = 'October 22, 2026';
+const updated   = 'December 23, 2026';
 
 const metrics = [
   {
@@ -105,7 +105,7 @@ const metrics = [
 const faqItems = [
   {
     q: 'What is CPM in digital marketing?',
-    a: 'CPM stands for Cost Per Mille — the cost to show your ad 1,000 times. Formula: CPM = (Ad Spend ÷ Impressions) × 1,000. It measures the cost efficiency of brand awareness campaigns. Facebook averages $7–$11 CPM; LinkedIn averages $30–$45 CPM.',
+    a: 'CPM stands for Cost Per Mille — the cost to show your ad 1,000 times. Formula: CPM = (Ad Spend ÷ Impressions) × 1,000. It measures the cost efficiency of brand awareness campaigns. As planning ranges, this guide uses $7–$11 for Facebook and $30–$45 for LinkedIn.',
   },
   {
     q: 'What is the full form of CTR, CPC, CPA and ROAS?',
@@ -117,7 +117,7 @@ const faqItems = [
   },
   {
     q: 'What is a good CTR for digital marketing?',
-    a: 'A good CTR depends on the channel. Google Search ads average 3–6% CTR, display ads 0.05–0.2%, Facebook ads 1.7–2.6% and email 2–5%. WordStream\'s 2025 data shows a 2.59% CTR for Facebook leads campaigns and 1.71% for traffic campaigns. Compare your CTR to the average for your platform and campaign type, not to a universal benchmark.',
+    a: 'A good CTR depends on the channel. This guide uses planning ranges of 3–6% for Google Search ads, 0.05–0.2% for display ads and 2–5% for email. WordStream\'s 2025 data shows a 2.59% CTR for Facebook leads campaigns and 1.71% for traffic campaigns. Compare your CTR to the average for your platform and campaign type, not to a universal benchmark.',
   },
   {
     q: 'What is the difference between ROAS and ROI?',
@@ -125,7 +125,7 @@ const faqItems = [
   },
   {
     q: 'What is CPA in marketing?',
-    a: 'CPA (Cost Per Acquisition) is how much you spend to acquire one customer or conversion. Formula: CPA = Total Spend ÷ Conversions. Google Ads CPA averages $45–$80 across industries, and WordStream by LocaliQ reports a $70.11 average Google Ads cost per lead in 2025 against $27.66 for Facebook leads campaigns. Whether a CPA is acceptable depends on average order value and customer lifetime value.',
+    a: 'CPA (Cost Per Acquisition) is how much you spend to acquire one customer or conversion. Formula: CPA = Total Spend ÷ Conversions. This guide uses a planning range of $45–$80 for Google Ads, and WordStream by LocaliQ reports a $70.11 average Google Ads cost per lead in 2025 against $27.66 for Facebook leads campaigns. Whether a CPA is acceptable depends on average order value and customer lifetime value.',
   },
   {
     q: 'What does a 4× ROAS mean?',
@@ -150,7 +150,7 @@ const articleSchema = {
   "headline": title,
   "description": description,
   "datePublished": "2026-07-07",
-  "dateModified": "2026-10-22",
+  "dateModified": "2026-12-23",
   "author": { "@type": "Person", "name": "Waseem Shahzad", "url": "https://freemarketingcalculator.com/about/" },
   "publisher": { "@id": "https://freemarketingcalculator.com/#org" },
   "mainEntityOfPage": `https://freemarketingcalculator.com/${slug}/`,
@@ -260,14 +260,14 @@ const breadcrumbSchema = {
             <p><a href={m.calc.href}>{m.calc.label} →</a></p>
 
             <h3 style="font-size: var(--text-lg); font-weight:700; color:var(--navy); margin: var(--space-4) 0 var(--space-3);">
-              {m.name} Benchmarks by Platform — 2026
+              Typical {m.name} by Platform: Planning Ranges
             </h3>
             <div class="bench-table-wrap">
               <table class="bench-table">
                 <thead>
                   <tr>
                     <th scope="col">Platform</th>
-                    <th scope="col">Average {m.name}</th>
+                    <th scope="col">Typical {m.name}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -313,7 +313,7 @@ const breadcrumbSchema = {
             (campaign data from April 2024 to June 2025; WordStream describes its figures as medians) and
             <a href="https://searchengineland.com/google-ads-costs-keep-rising-but-conversion-rates-improved-in-2025-477927" rel="noopener">Search Engine Land's coverage of the WordStream by LocaliQ 2025 Google Ads report</a>
             (more than 16,000 campaigns, published May 18, 2026). The platform ranges in the tables above are
-            typical ranges; where a named 2025 figure differs, use the named figure.
+            planning ranges, not survey results; where a named 2025 figure differs, use the named figure.
           </p>
         </section>
 
@@ -366,6 +366,53 @@ const breadcrumbSchema = {
         </section>
 
         <!-- ROAS vs ROI section -->
+        <section style="margin-top: var(--space-10);" aria-labelledby="ctr-vs-cpc">
+          <h2 id="ctr-vs-cpc">CTR vs CPC: How the Two Metrics Work Together</h2>
+          <p>
+            CTR measures how often people click an ad, and CPC measures what each click costs. When an ad is bought by impressions,
+            a higher CTR lowers CPC, because the same spend is divided by more clicks: CPC = CPM ÷ (CTR × 10).
+          </p>
+          <div class="bench-table-wrap" style="margin-bottom: var(--space-4);">
+            <table class="bench-table">
+              <caption class="sr-only">CPC at a $10 CPM for four click-through rates</caption>
+              <thead><tr><th scope="col">CPM</th><th scope="col">CTR</th><th scope="col">Clicks per 1,000 impressions</th><th scope="col">CPC</th></tr></thead>
+              <tbody>
+                <tr><td>$10.00</td><td>0.5%</td><td>5</td><td><strong>$2.00</strong></td></tr>
+                <tr style="background: var(--off-white)"><td>$10.00</td><td>1%</td><td>10</td><td><strong>$1.00</strong></td></tr>
+                <tr><td>$10.00</td><td>2%</td><td>20</td><td><strong>$0.50</strong></td></tr>
+                <tr style="background: var(--off-white)"><td>$10.00</td><td>4%</td><td>40</td><td><strong>$0.25</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A high CTR with few conversions means the ad attracts clicks but the offer or landing page does not match it. Check CPA before raising spend.</p>
+        </section>
+
+        <section style="margin-top: var(--space-10);" aria-labelledby="roas-vs-cpa">
+          <h2 id="roas-vs-cpa">ROAS vs CPA: What Is the Difference?</h2>
+          <p>
+            ROAS measures the revenue each ad dollar brings in, while CPA measures what each conversion costs.
+            Use ROAS when order values vary, as in e-commerce, and CPA when every conversion is worth about the same, as with leads or sign-ups.
+          </p>
+          <div class="bench-table-wrap" style="margin-bottom: var(--space-4);">
+            <table class="bench-table">
+              <caption class="sr-only">Differences between ROAS and CPA</caption>
+              <thead><tr><th scope="col">Question</th><th scope="col">ROAS</th><th scope="col">CPA</th></tr></thead>
+              <tbody>
+                <tr><td>What it measures</td><td>Revenue per ad dollar</td><td>Cost per conversion</td></tr>
+                <tr style="background: var(--off-white)"><td>Formula</td><td>Revenue ÷ ad spend</td><td>Ad spend ÷ conversions</td></tr>
+                <tr><td>Better when it is</td><td>Higher</td><td>Lower</td></tr>
+                <tr style="background: var(--off-white)"><td>Best for</td><td>Stores with varied order values</td><td>Leads, sign-ups and fixed-price sales</td></tr>
+                <tr><td>Needs revenue tracking</td><td>Yes</td><td>No</td></tr>
+                <tr style="background: var(--off-white)"><td>Example campaign result</td><td>$22,000 ÷ $5,000 = 4.4×</td><td>$5,000 ÷ 90 = $55.56</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The two connect through order value: ROAS = average order value ÷ CPA. In the example campaign, $22,000 from 90 conversions is
+            $244.44 per order, and $244.44 ÷ $55.56 = 4.4×.
+          </p>
+        </section>
+
         <section style="margin-top: var(--space-10);" aria-labelledby="roas-vs-roi">
           <h2 id="roas-vs-roi">ROAS vs ROI — The Most Confused Metrics in Marketing</h2>
           <p>
@@ -469,7 +516,7 @@ const breadcrumbSchema = {
           <div>
             <p style="font-weight:700; color:var(--navy); margin-bottom: 4px;">Waseem Shahzad</p>
             <p style="font-size: var(--text-sm); color: var(--text-mid); line-height:1.5;">
-              Digital marketing professional. Named 2025 benchmarks come from WordStream and WordStream by LocaliQ; platform ranges are typical ranges compiled from public platform benchmark reports.
+              Digital marketing professional. Named 2025 benchmarks come from WordStream and WordStream by LocaliQ; the platform ranges are planning ranges, not survey results.
               <a href="/about/" style="color: var(--teal-dark);">About the author →</a>
             </p>
           </div>
@@ -490,6 +537,8 @@ const breadcrumbSchema = {
               <li><a href="#metric-ROAS">4. ROAS</a></li>
               <li><a href="#metric-CPA">5. CPA</a></li>
               <li><a href="#named-benchmarks-heading">2025 benchmarks</a></li>
+              <li><a href="#ctr-vs-cpc">CTR vs CPC</a></li>
+              <li><a href="#roas-vs-cpa">ROAS vs CPA</a></li>
               <li><a href="#roas-vs-roi">ROAS vs ROI</a></li>
               <li><a href="#dashboard-heading">Reading a Dashboard</a></li>
               <li><a href="#faq-section">FAQ</a></li>
