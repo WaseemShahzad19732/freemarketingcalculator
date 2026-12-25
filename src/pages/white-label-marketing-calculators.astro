@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import { categories } from '../data/calculators.js';
+import { demoTools } from '../scripts/white-label-math.js';
+
+const slug = 'white-label-marketing-calculators';
+const url = `https://freemarketingcalculator.com/${slug}/`;
+const title = 'White Label Marketing Calculators for Agency Websites';
+const description = 'White label marketing calculators for your agency website: your name, colors and call button. Try the live demo. One calculator is $149, three are $349, paid once.';
+const email = 'freemarketingcalculator@gmail.com';
+const plans = [
+  { name: 'One calculator', price: 149, text: 'Any one calculator from this site, in your branding.' },
+  { name: 'Three calculators', price: 349, text: 'Any three calculators, all in the same branding.' },
+];
+const mailto = (plan: string) => `mailto:${email}?subject=${encodeURIComponent(`White label: ${plan}`)}&body=${encodeURIComponent('Agency name:\nWebsite:\nCalculator(s) you want:\nBrand color (hex):\nWhere the button should link:\n')}`;
+
+const faqs = [
+  { q: 'What is a white label marketing calculator?', a: 'It is a ready-made calculator that shows your agency\'s name and colors instead of the maker\'s. Visitors use it on your website, and the button leads to your own contact or booking page.' },
+  { q: 'How do I add the calculator to my website?', a: 'You get one HTML file and a short embed code. Upload the file to your website, then paste the code into the page where the calculator should appear. Your website builder needs to allow file uploads and custom HTML.' },
+  { q: 'Is there a monthly fee?', a: 'No. You pay once and host the file on your own website, so the calculator does not depend on ours. Changes to the design or formula after delivery are quoted separately.' },
+  { q: 'Does the calculator collect leads?', a: 'The calculator has a button that links to your contact form or booking page. It does not store what visitors type or send it to anyone. A built-in lead form is not part of the price.' },
+  { q: 'Can I resell the calculators to my clients?', a: 'The price covers your own agency website. To put a calculator on a client\'s website, email first and say how many sites you have in mind.' },
+  { q: 'Are the free calculators still free?', a: 'Yes. Every calculator on this site stays free to use with no signup. You pay only for a copy in your own branding for your own website.' },
+];
+
+const schema = [
+  { '@type': 'Service', name: 'White label marketing calculators', serviceType: 'White label marketing calculators', url, description, provider: { '@id': 'https://freemarketingcalculator.com/#org' }, audience: { '@type': 'BusinessAudience', audienceType: 'Marketing agencies' }, offers: plans.map((p) => ({ '@type': 'Offer', name: p.name, price: String(p.price), priceCurrency: 'USD' })) },
+  { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://freemarketingcalculator.com/' },
+    { '@type': 'ListItem', position: 2, name: 'White Label Calculators', item: url },
+  ] },
+];
+const first = demoTools.roi;
+---
+<Base title={title} description={description} slug={slug} schema={schema}>
+  <section class="page-hero" aria-labelledby="page-h1">
+    <div class="container">
+      <p class="eyebrow">For Marketing Agencies</p>
+      <h1 id="page-h1">White Label Marketing Calculators</h1>
+      <p class="citation">Put a working marketing calculator on your agency's website with your name, your colors and a button to your booking page. You pay once and host it yourself.</p>
+      <a href="#demo" class="btn-hero-cta">Try It in Your Colors ↓</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="bench-section" id="demo" aria-labelledby="demo-h2">
+      <h2 id="demo-h2">See It in Your Branding</h2>
+      <p>Change the name, color and button text. The preview updates as you type. Nothing you enter is saved or sent.</p>
+      <div class="wl-demo" data-wl-demo>
+        <div class="wl-settings">
+          <div class="field"><label for="wl-tool">Calculator</label>
+            <select id="wl-tool" data-wl="tool">{Object.entries(demoTools).map(([id, t]) => <option value={id}>{t.name}</option>)}</select></div>
+          <div class="field"><label for="wl-agency">Agency name</label><input id="wl-agency" data-wl="agency" type="text" maxlength="40" value="Your Agency" autocomplete="organization" /></div>
+          <div class="field"><label for="wl-colour">Brand color</label><input id="wl-colour" class="wl-colour" data-wl="colour" type="color" value="#7c3aed" /></div>
+          <div class="field"><label for="wl-cta">Button text</label><input id="wl-cta" data-wl="cta" type="text" maxlength="40" value="Book a free call" autocomplete="off" /></div>
+        </div>
+        <div class="wl-preview" data-wl="preview" role="group" aria-label="Calculator preview">
+          <div class="wl-preview__head" data-wl="out-agency">Your Agency</div>
+          <div class="wl-preview__body">
+            <h3 data-wl="out-title">{first.name}</h3>
+            <div class="field"><label for="wl-a" data-wl="label-a">{first.a}</label><input id="wl-a" data-wl="a" type="number" inputmode="decimal" min="0" step="any" value={first.va} /></div>
+            <div class="field"><label for="wl-b" data-wl="label-b">{first.b}</label><input id="wl-b" data-wl="b" type="number" inputmode="decimal" min="0" step="any" value={first.vb} /></div>
+            <div class="wl-preview__result" aria-live="polite">
+              <span data-wl="result-label">{first.result}</span>
+              <strong data-wl="value">300.0%</strong>
+              <span class="wl-preview__error" data-wl="error"></span>
+            </div>
+            <div class="wl-preview__cta" data-wl="out-cta">Book a free call</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bench-section" id="pricing" aria-labelledby="price-h2">
+      <h2 id="price-h2">Pricing</h2>
+      <p>Both prices are in US dollars and paid once, for use on your agency's own website.</p>
+      <div class="wl-plans">
+        {plans.map((p) => (
+          <div class="wl-plan">
+            <h3>{p.name}</h3>
+            <p class="wl-plan__price">${p.price}</p>
+            <p>{p.text}</p>
+            <a class="btn-inline" href={mailto(p.name)}>Email to order</a>
+          </div>
+        ))}
+      </div>
+      <p>Email <a href={`mailto:${email}`}>{email}</a> with your agency name, website, brand color and the calculators you want. You'll get a reply with the delivery date before you pay.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="included-h2">
+      <h2 id="included-h2">What You Get</h2>
+      <div class="bench-table-wrap"><table class="bench-table wl-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Included</th></tr></thead>
+        <tbody>
+          <tr><td>Branding</td><td>Your agency name or logo, brand color and button text</td></tr>
+          <tr><td>Button</td><td>Links to your contact or booking page</td></tr>
+          <tr><td>Files</td><td>One HTML file per calculator, plus the embed code</td></tr>
+          <tr><td>Our name</td><td>Not shown, and no link back to this site is required</td></tr>
+          <tr><td>Changes</td><td>One round of design changes before delivery</td></tr>
+          <tr><td>Not included</td><td>Lead forms, CRM connections, hosting and new formulas</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="bench-section wl-choose" aria-labelledby="choose-h2">
+      <h2 id="choose-h2">Calculators You Can Choose</h2>
+      <p>Try any of them free on this site before you order.</p>
+      {categories.map((c) => (
+        <><h3>{c.navName}</h3>
+        <div class="link-grid">{c.tools.map((t) => <a class="link-tile" href={t.href}>{t.name}</a>)}</div></>
+      ))}
+    </section>
+
+    <section class="bench-section wl-text" aria-labelledby="builder-h2">
+      <h2 id="builder-h2">When a Calculator Builder Is the Better Choice</h2>
+      <p>A monthly calculator builder suits you better if you want to design your own formulas, collect leads inside the calculator or change it often. Check the plan before you sign up, because the builder's own logo may stay on the cheaper ones. <a href="https://outgrow.co/pricing/" target="_blank" rel="noopener noreferrer">Outgrow's pricing page</a>, for example, lists removing its branding on the Business plan (checked December 25, 2026).</p>
+      <p>A white label copy suits you better if a standard formula such as ROI, ROAS or cost per lead is enough and you don't want another subscription.</p>
+    </section>
+
+    <FAQ items={faqs} title="White Label Calculators: FAQ" />
+  </div>
+</Base>
+
+<style>
+  .wl-demo { display: grid; gap: var(--s-6); margin-top: var(--s-5); }
+  .wl-settings { display: grid; gap: var(--s-5); align-content: start; }
+  .wl-colour { height: 52px; padding: 6px; cursor: pointer; }
+  .wl-preview { --wl-brand: #7c3aed; --wl-on-brand: #ffffff; min-width: 0; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); overflow: hidden; }
+  .wl-preview__head { background: var(--wl-brand); color: var(--wl-on-brand); padding: 16px 24px; font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+  .wl-preview__body { padding: 24px; display: grid; gap: var(--s-5); }
+  .wl-preview__body h3 { margin: 0; }
+  .wl-preview__result { display: grid; gap: 4px; padding: 18px 20px; background: var(--c-surface-alt); border-radius: var(--r-btn); color: var(--c-muted); }
+  .wl-preview__result strong { font-size: 40px; line-height: 1.1; color: var(--c-heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .wl-preview__error { color: #9c2020; font-size: 15px; }
+  .wl-preview__error:empty { display: none; }
+  .wl-preview__cta { background: var(--wl-brand); color: var(--wl-on-brand); border-radius: var(--r-btn); padding: 14px 20px; text-align: center; font-weight: 700; overflow-wrap: anywhere; }
+  .wl-plans { display: grid; gap: var(--s-5); margin: var(--s-5) 0; }
+  .wl-plan { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); padding: 24px; }
+  .wl-plan h3 { margin: 0; }
+  .wl-plan__price { font-size: 40px; font-weight: 700; color: var(--c-heading); line-height: 1.2; margin: 8px 0; }
+  .wl-plan .btn-inline { margin-top: var(--s-4); }
+  .wl-choose h3 { margin: var(--s-6) 0 var(--s-3); }
+  .wl-text p + p { margin-top: var(--s-4); }
+  .wl-table { min-width: 0; }
+  .wl-table td { white-space: normal; }
+  @media (min-width: 768px) {
+    .wl-demo, .wl-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+</style>
+<script>import '../scripts/white-label-demo.js';</script>
