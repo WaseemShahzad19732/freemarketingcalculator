@@ -13,7 +13,7 @@ const faqItems = [
   { q: 'How do I calculate email marketing ROI?', a: 'Email ROI = (Revenue from emails − Email marketing cost) ÷ Email marketing cost × 100. Count platform cost, creative, copywriting and staff time in the cost. Attribute revenue with UTM parameters so the revenue figure comes from tracked email clicks.' },
   { q: 'What is a good email open rate?', a: 'Mailchimp reports an average open rate of 35.63% and a click rate of 2.62% across all users, as of December 2023. Industry averages for opens range from 29.81% for ecommerce to 40.55% for government. Apple Mail Privacy Protection inflates opens, so click rate is a more reliable engagement metric.' },
   { q: 'How do I improve email marketing ROI?', a: 'Segment the list by behaviour and purchase history, clean inactive subscribers regularly, and automate triggered sequences such as welcome, abandoned cart and re-engagement emails. Test subject lines and send times on a portion of the list first. Judge tests by clicks and revenue rather than opens.' },
-  { q: 'Why is my email ROI so high or so low?', a: 'A very high ROI usually means only the platform fee was counted as cost. A low ROI usually means a small or unengaged list, weak offers or revenue that is not attributed to email. The worked examples below show the same campaign at 1,550% on platform cost alone and 27% on fully loaded cost.' },
+  { q: 'Why is my email ROI so high or so low?', a: 'A very high ROI usually means only the platform fee was counted as cost. A low ROI usually means a small or unengaged list, weak offers or revenue that is not attributed to email. The worked examples below show the same campaign at 4,784% on platform cost alone and 276% on fully loaded cost.' },
   { q: 'What do I enter for click rate in this calculator?', a: 'The calculator multiplies open rate by click rate, so click rate should be the share of openers who click (click-to-open rate). Mailchimp\'s all-user averages of 35.63% opens and 2.62% clicks per delivered email imply a click-to-open rate of about 7.4%. Using clicks per delivered email in this field understates revenue.' },
   { q: 'Is this calculator free?', a: 'Yes. The calculator is completely free, with no signup and no email required.' },
 ];
@@ -57,7 +57,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
           <div class="field"><label for="em-listsize">Email List Size</label><input type="number" id="em-listsize" placeholder="e.g. 5000" min="0"/></div>
           <div class="field"><label for="em-sends">Sends per Month</label><input type="number" id="em-sends" placeholder="e.g. 4" min="1"/></div>
           <div class="field"><label for="em-openrate">Open Rate (%)</label><div class="input-wrap"><input type="number" id="em-openrate" class="has-suffix" placeholder="e.g. 22" min="0" max="100" step="0.1"/><span class="input-suffix">%</span></div></div>
-          <div class="field"><label for="em-ctr">Click Rate (% of opens)</label><div class="input-wrap"><input type="number" id="em-ctr" class="has-suffix" placeholder="e.g. 2.5" min="0" max="100" step="0.1"/><span class="input-suffix">%</span></div><p class="hint">Clicks ÷ opens (click-to-open rate)</p></div>
+          <div class="field"><label for="em-ctr">Click Rate (% of opens)</label><div class="input-wrap"><input type="number" id="em-ctr" class="has-suffix" placeholder="e.g. 7.4" min="0" max="100" step="0.1"/><span class="input-suffix">%</span></div><p class="hint">Clicks ÷ opens (click-to-open rate)</p></div>
           <div class="field"><label for="em-cvr">Conversion Rate of Clicks (%)</label><div class="input-wrap"><input type="number" id="em-cvr" class="has-suffix" placeholder="e.g. 5" min="0" max="100" step="0.1"/><span class="input-suffix">%</span></div></div>
           <div class="field"><label for="em-aov">Average Order Value ($)</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="em-aov" class="has-prefix" placeholder="e.g. 150" min="0"/></div></div>
           <div class="field"><label for="em-cost">Monthly Platform Cost ($)</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="em-cost" class="has-prefix" placeholder="e.g. 50" min="0"/></div></div>
@@ -99,7 +99,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
       <div class="definition-box__label">How to Use This Email Marketing ROI Calculator</div>
       <p style="white-space: pre-line; line-height: 1.9;">1. Enter your email list size and number of sends per month. 2. Enter your open rate and click rate (use your ESP's analytics or the 2026 industry benchmarks shown below). 3. Enter conversion rate of clicks, average order value, and monthly platform cost. 4. Click Calculate — your monthly revenue, conversions, and full ROMI appear.</p>
       <div class="formula-example" style="margin-top: var(--space-3);">
-        <strong>Example:</strong> Example: 5,000 subscribers, 4 sends/month, 22% open rate, 2.5% click-to-open rate, 5% conversion, $150 AOV, $50 platform cost. Monthly revenue = 5,000 × 4 × 0.22 × 0.025 × 0.05 × $150 = $825. ROMI = ($825 − $50) ÷ $50 × 100 = 1,550%.
+        <strong>Example:</strong> Example: 5,000 subscribers, 4 sends/month, 22% open rate, 7.4% click-to-open rate, 5% conversion, $150 AOV, $50 platform cost. Monthly revenue = 5,000 × 4 × 0.22 × 0.074 × 0.05 × $150 = $2,442. ROMI = ($2,442 − $50) ÷ $50 × 100 = 4,784%.
       </div>
     </div>
 
@@ -118,14 +118,14 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
     <section class="bench-section" aria-labelledby="em-examples-heading">
       <h2 id="em-examples-heading">Email Marketing ROI: Worked Examples</h2>
       <span class="bench-date">Calculated October 2026</span>
-      <p style="color: var(--text-mid); margin: var(--space-2) 0 var(--space-4);">The same 5,000-subscriber campaign returns 1,550% when only the platform fee counts as cost and 27% when creative and staff time are included. The table uses the calculator's own formula.</p>
+      <p style="color: var(--text-mid); margin: var(--space-2) 0 var(--space-4);">The same 5,000-subscriber campaign returns 4,784% when only the platform fee counts as cost and 276% when creative and staff time are included. The table uses the calculator's own formula.</p>
       <div class="bench-table-wrap">
         <table class="bench-table">
           <thead><tr><th scope="col">Example</th><th scope="col">Inputs</th><th scope="col">Conversions / mo</th><th scope="col">Monthly Revenue</th><th scope="col">Cost</th><th scope="col">ROI</th></tr></thead>
           <tbody>
-            <tr><td><strong>1. Platform cost only</strong></td><td>5,000 subscribers, 4 sends, 22% open, 2.5% click-to-open, 5% conversion, $150 AOV</td><td>5.5</td><td>$825</td><td>$50</td><td><strong>1,550%</strong></td></tr>
+            <tr><td><strong>1. Platform cost only</strong></td><td>5,000 subscribers, 4 sends, 22% open, 7.4% click-to-open, 5% conversion, $150 AOV</td><td>16.28</td><td>$2,442</td><td>$50</td><td><strong>4,784%</strong></td></tr>
             <tr style="background:var(--off-white)"><td><strong>2. Larger list</strong></td><td>20,000 subscribers, 4 sends, 25% open, 3% click-to-open, 4% conversion, $80 AOV</td><td>24</td><td>$1,920</td><td>$150</td><td><strong>1,180%</strong></td></tr>
-            <tr><td><strong>3. Fully loaded cost</strong></td><td>Example 1 with $50 platform + $200 creative + $400 staff time</td><td>5.5</td><td>$825</td><td>$650</td><td><strong>27%</strong></td></tr>
+            <tr><td><strong>3. Fully loaded cost</strong></td><td>Example 1 with $50 platform + $200 creative + $400 staff time</td><td>16.28</td><td>$2,442</td><td>$650</td><td><strong>276%</strong></td></tr>
           </tbody>
         </table>
       </div>
