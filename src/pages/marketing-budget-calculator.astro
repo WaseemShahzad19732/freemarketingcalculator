@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AuditOffer from '../components/AuditOffer.astro';
 import FAQ from '../components/FAQ.astro';
 
 const slug        = 'marketing-budget-calculator';
@@ -257,6 +258,8 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
 
       </div><!-- /.calc-card__body -->
     </div><!-- /.calc-card -->
+
+    <AuditOffer calculator="marketing-budget-calculator" heading="Deciding how much of this budget goes to SEO?" text="Start with what your website needs. Find out which SEO work is worth paying for first." />
 
     <!--
       AD UNIT 1 — Post result

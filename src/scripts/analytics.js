@@ -46,3 +46,6 @@ document.addEventListener('click', e => {
 // These events are emitted only after a successful action, from calc-utils.
 document.addEventListener('calculator-share', () => track('calculator_share'));
 document.addEventListener('calculator-print', () => track('calculator_print'));
+// Emitted by audit-offer. The email and website entered are never passed on.
+document.addEventListener('audit-offer-view', () => track('audit_offer_view'));
+document.addEventListener('audit-request-sent', () => track('audit_request_sent'));

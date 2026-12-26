@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AuditOffer from '../components/AuditOffer.astro';
 import FAQ from '../components/FAQ.astro';
 
 const slug        = 'marketing-roi-calculator';
@@ -256,6 +257,8 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
 
       </div><!-- /.calc-card__body -->
     </div><!-- /.calc-card -->
+
+    <AuditOffer calculator="marketing-roi-calculator" heading="Want a better return from search?" text="Organic search can keep bringing visitors without paying for each click. Find out what is holding your website back in Google." />
 
     <!-- AD UNIT 1 — post result, policy-compliant position -->
 

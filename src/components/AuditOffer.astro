@@ -1,0 +1,67 @@
+---
+/**
+ * Free SEO audit offer. Place directly after the page's #calculator card.
+ * Stays hidden until a result is shown; results never depend on it.
+ */
+import { auditFormKey, auditFormEndpoint, contactEmail } from '../data/audit-offer.js';
+
+interface Props {
+  calculator: string;
+  heading: string;
+  text: string;
+}
+const { calculator, heading, text } = Astro.props;
+---
+{auditFormKey && (
+  <section class="audit-offer" data-audit-offer aria-labelledby="audit-offer-h" hidden>
+    <div>
+      <h2 class="audit-offer__title" id="audit-offer-h">{heading}</h2>
+      <p class="audit-offer__text">{text}</p>
+      <p class="audit-offer__text">Waseem Shahzad, who runs this site, reviews your website and emails you a short audit with the SEO fixes to make first. It is free.</p>
+    </div>
+    <div>
+      <form action={auditFormEndpoint} method="POST" data-key={auditFormKey} data-calculator={calculator} novalidate>
+        <div class="field">
+          <label for="audit-website">Your website</label>
+          <input type="text" id="audit-website" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" required aria-describedby="audit-error" />
+        </div>
+        <div class="field">
+          <label for="audit-email">Your email</label>
+          <input type="email" id="audit-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="audit-error" />
+        </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+        <p class="audit-offer__error" id="audit-error" data-audit-error role="alert"></p>
+        <p class="audit-offer__note" data-audit-fallback hidden>You can also email your website address to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+        <button class="btn-calc" type="submit">Get my free SEO audit</button>
+        <p class="audit-offer__note">We use these details to send your audit and follow up about it. Your calculator numbers are not sent. <a href="/privacy-policy/">Privacy policy</a></p>
+      </form>
+      <div class="audit-offer__done" data-audit-done tabindex="-1" role="status" hidden>
+        <p><strong>Your request was sent.</strong></p>
+        <p>Your audit will come by email, so check your spam folder if you do not see it.</p>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .audit-offer {
+    display: grid; gap: var(--s-5); margin: var(--s-6) 0; padding: clamp(20px, 2.4vw, 32px);
+    background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); box-shadow: var(--sh-sm);
+  }
+  .audit-offer[hidden], .audit-offer [hidden] { display: none; }
+  .audit-offer__title { font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--c-heading); margin: 0 0 var(--s-3); }
+  .audit-offer__text { color: var(--c-muted); line-height: 1.6; margin: 0 0 var(--s-3); }
+  .audit-offer form { display: grid; gap: var(--s-4); }
+  .audit-offer .btn-calc { margin-top: 0; }
+  .audit-offer .btn-calc:disabled { opacity: .7; cursor: progress; }
+  .audit-offer__error { color: var(--c-negative); font-size: 15px; margin: 0; }
+  .audit-offer__error:empty { display: none; }
+  .audit-offer__note { font-size: 13px; line-height: 1.55; color: var(--c-muted); margin: 0; overflow-wrap: anywhere; }
+  .audit-offer__done { padding: 20px 24px; background: var(--c-accent-tint); border: 1px solid var(--c-accent-tint-border); border-radius: var(--r-card); color: var(--c-heading); line-height: 1.6; }
+  .audit-offer__done p { margin: 0; }
+  @media (min-width: 1024px) {
+    .audit-offer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+  }
+  @media print { .audit-offer { display: none; } }
+</style>
+<script>import '../scripts/audit-offer.js';</script>
