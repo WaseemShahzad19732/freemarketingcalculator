@@ -27,6 +27,9 @@ export async function onRequest(context) {
   if (url.pathname.startsWith('/embed/')) {
     newHeaders.delete('X-Frame-Options');
     newHeaders.set('X-Robots-Tag', 'noindex');
+    // Only the widget's own script may run on other people's sites, so no analytics
+    // or ad script added at the CDN level can load there.
+    newHeaders.set('Content-Security-Policy', `default-src 'none'; script-src ${url.origin}/embed/calculator.js; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'`);
   } else {
     newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
   }

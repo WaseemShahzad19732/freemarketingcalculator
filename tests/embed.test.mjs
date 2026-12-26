@@ -40,9 +40,11 @@ test('other sites can frame /embed/ and nothing else', async () => {
   const embed = await headers('/embed/?tool=roi');
   assert.equal(embed.get('X-Frame-Options'), null);
   assert.equal(embed.get('X-Robots-Tag'), 'noindex');
+  assert.match(embed.get('Content-Security-Policy'), /script-src https:\/\/freemarketingcalculator\.com\/embed\/calculator\.js;/);
   for (const path of ['/', '/roas-calculator/', '/embed-marketing-calculators/']) {
     const page = await headers(path);
     assert.equal(page.get('X-Frame-Options'), 'SAMEORIGIN');
     assert.equal(page.get('X-Robots-Tag'), null);
+    assert.equal(page.get('Content-Security-Policy'), null);
   }
 });
