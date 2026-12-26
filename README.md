@@ -25,5 +25,6 @@ npm run build    # builds to dist/
 
 ## Deploy
 Push to main → Cloudflare Pages auto-deploys.
+- Before a release that changes pages, run `npm run lastmod` and commit `src/data/page-lastmod.json` so sitemap dates stay accurate.
 - Build command: `npm run build`
 - Output directory: `dist`
