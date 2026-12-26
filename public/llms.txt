@@ -56,6 +56,8 @@
 
 - [Marketing Budget Template](https://freemarketingcalculator.com/marketing-budget-template/): A free monthly/channel plan-versus-actual workbook with formulas and a blank CSV fallback; no signup.
 
+- [Embeddable Marketing Calculators](https://freemarketingcalculator.com/embed-marketing-calculators/): Free iframe code for eight calculators (ROI, ROAS, CAC, CPL, CPM, CPC, CTR, conversion rate) that other websites can add to their pages.
+
 ## Formulas Used
 
 Marketing ROI (ROMI) = (Revenue from marketing - Marketing cost) / Marketing cost * 100
