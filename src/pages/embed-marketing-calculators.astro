@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import { embedCode, embedSrc, embedHeight } from '../scripts/embed-code.js';
+
+const slug = 'embed-marketing-calculators';
+const url = `https://freemarketingcalculator.com/${slug}/`;
+const title = 'Embeddable Marketing Calculators: Free Website Widgets';
+const description = 'Embeddable marketing calculators for your website or blog. Pick ROI, ROAS, CAC, CPL, CPM, CPC, CTR or conversion rate, set your color and copy the free code.';
+const color = '#0f1f38';
+// Ids must match the tools in public/embed/calculator.js (checked in tests/embed.test.mjs)
+const tools = [
+  { id: 'roi', name: 'Marketing ROI Calculator', href: '/marketing-roi-calculator/', works: 'Percentage return from cost and revenue', fits: 'Posts on marketing results and reporting' },
+  { id: 'roas', name: 'ROAS Calculator', href: '/roas-calculator/', works: 'Revenue for each ad dollar', fits: 'Google Ads and Meta Ads guides' },
+  { id: 'cac', name: 'CAC Calculator', href: '/cac-calculator/', works: 'Cost to win one new customer', fits: 'SaaS and startup finance posts' },
+  { id: 'cpl', name: 'Cost Per Lead Calculator', href: '/cost-per-lead-calculator/', works: 'Campaign cost for each lead', fits: 'Lead generation guides' },
+  { id: 'cpm', name: 'CPM Calculator', href: '/cpm-calculator/', works: 'Cost for 1,000 impressions', fits: 'Media planning and publisher posts' },
+  { id: 'cpc', name: 'CPC Calculator', href: '/cpc-calculator/', works: 'Cost for each ad click', fits: 'Paid search tutorials' },
+  { id: 'ctr', name: 'CTR Calculator', href: '/ctr-calculator/', works: 'Share of impressions that get a click', fits: 'Ad copy and SEO title guides' },
+  { id: 'conversion', name: 'Conversion Rate Calculator', href: '/conversion-rate-calculator/', works: 'Share of visitors who convert', fits: 'Landing page and testing posts' },
+];
+const faqs = [
+  { q: 'Are the embeddable calculators free?', a: 'Yes. You can use them on personal and business websites with no signup or payment. Each one keeps a small credit line under the result that links to this site.' },
+  { q: 'How do I embed a calculator in WordPress?', a: 'Edit the page, add a Custom HTML block and paste the code into it. Preview the page before you publish. Some WordPress.com plans and user roles remove iframe code, so if the calculator disappears after saving, check with your site administrator.' },
+  { q: 'Do the calculators collect data about my visitors?', a: 'The calculator does not set cookies, run analytics or store what visitors type. The calculation happens in the visitor\'s browser. As with any embedded content, the browser requests the file from our server, which sees standard connection details such as the IP address.' },
+  { q: 'Will the calculator work on phones?', a: 'Yes. It fills the width of its container up to 480 pixels. We tested it down to 280 pixels wide.' },
+  { q: 'Can I change the size?', a: 'Yes. Change the max-width value in the code to make it wider or narrower. Keep the height at 440 or more so that nothing is cut off.' },
+  { q: 'What happens if you update a calculator?', a: 'Your page shows the current version automatically, because the code loads the calculator from this site. You do not need to paste new code.' },
+];
+const schema = [
+  { '@type': 'WebApplication', name: 'Embeddable Marketing Calculators', url, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': 'https://freemarketingcalculator.com/#org' }, featureList: tools.map((t) => t.name) },
+  { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://freemarketingcalculator.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Embeddable Calculators', item: url },
+  ] },
+];
+---
+<Base title={title} description={description} slug={slug} schema={schema}>
+  <section class="page-hero" aria-labelledby="page-h1">
+    <div class="container">
+      <p class="eyebrow">For Bloggers and Website Owners</p>
+      <h1 id="page-h1">Embeddable Marketing Calculators</h1>
+      <p class="citation">Add a working marketing calculator to your website or blog by pasting one line of code. Choose from eight calculators and match your brand color.</p>
+      <div class="meta-badges"><span class="badge">✓ Free</span><span class="badge">✓ No signup</span><span class="badge">✓ No cookies in the widget</span></div>
+      <a href="#get-code" class="btn-hero-cta">Get the Code ↓</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="bench-section" id="get-code" aria-labelledby="code-h2">
+      <h2 id="code-h2">Get Your Calculator Code</h2>
+      <p>Pick a calculator and a color. The preview is the real widget, so you can try it here first.</p>
+      <div class="embed-builder" data-embed-builder>
+        <div class="embed-settings">
+          <div class="field"><label for="embed-tool">Calculator</label>
+            <select id="embed-tool" data-embed="tool">{tools.map((t) => <option value={t.id}>{t.name}</option>)}</select></div>
+          <div class="field"><label for="embed-color">Header color</label><input id="embed-color" class="embed-color" data-embed="color" type="color" value={color} /></div>
+          <div class="field"><label for="embed-code">Code to paste</label><textarea id="embed-code" data-embed="code" rows="6" readonly spellcheck="false">{embedCode('roi', tools[0].name, color)}</textarea></div>
+          <button type="button" class="btn-inline embed-copy" data-embed="copy">Copy code</button>
+          <p class="embed-status" data-embed="status" role="status"></p>
+        </div>
+        <iframe class="embed-frame" data-embed="frame" src={embedSrc('roi', color)} title="Marketing ROI Calculator preview" height={embedHeight}></iframe>
+      </div>
+    </section>
+
+    <section class="bench-section" aria-labelledby="add-h2">
+      <h2 id="add-h2">How to Add It to Your Website</h2>
+      <ol class="embed-steps">
+        <li>Choose the calculator and color above, then select <strong>Copy code</strong>.</li>
+        <li>Open the page or post in your website editor and add an HTML block. Editors call it Custom HTML, Embed or Code.</li>
+        <li>Paste the code, preview the page and publish.</li>
+      </ol>
+      <p>Your editor needs to allow iframes. Email newsletters generally don't, so link to the calculator page there instead.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="which-h2">
+      <h2 id="which-h2">Which Calculator Fits Your Page</h2>
+      <p>Readers are most likely to use a calculator that answers the question your page is about.</p>
+      <div class="bench-table-wrap embed-table"><table class="bench-table">
+        <thead><tr><th scope="col">Calculator</th><th scope="col">What it works out</th><th scope="col">Good fit for</th></tr></thead>
+        <tbody>{tools.map((t) => <tr><td><a href={t.href}>{t.name}</a></td><td>{t.works}</td><td>{t.fits}</td></tr>)}</tbody>
+      </table></div>
+      <p>The widgets answer one question each. The full versions on this site add formulas, examples and more ways to calculate.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="terms-h2">
+      <h2 id="terms-h2">Terms of Use</h2>
+      <p>Use the widgets on as many pages as you like. Keep the credit line visible, and don't present the widget as financial advice. We don't ask for a link anywhere else on your page. Results are planning estimates.</p>
+    </section>
+
+    <FAQ items={faqs} title="Embeddable Calculators: FAQ" />
+  </div>
+</Base>
+
+<style>
+  .embed-builder { display: grid; gap: var(--s-6); margin-top: var(--s-5); }
+  .embed-settings { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
+  .embed-color { height: 52px; padding: 6px; cursor: pointer; }
+  #embed-code { width: 100%; padding: 14px; font: 16px/1.5 ui-monospace, monospace; color: var(--c-heading); background: var(--c-surface); border: 1px solid var(--c-input-border); border-radius: var(--r-input); resize: vertical; overflow-wrap: anywhere; }
+  .embed-copy { justify-self: start; border: 0; cursor: pointer; min-height: 44px; }
+  .embed-status { margin: 0; min-height: 1.5em; }
+  .embed-frame { width: 100%; max-width: 480px; border: 0; }
+  .embed-table { margin: var(--s-4) 0; }
+  .embed-steps { padding-left: var(--s-6); display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+  @media (min-width: 768px) { .embed-builder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+</style>
+<script>import '../scripts/embed-code.js';</script>
