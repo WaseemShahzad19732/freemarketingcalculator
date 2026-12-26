@@ -165,7 +165,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
                 placeholder="e.g. 50000" min="0" aria-describedby="rev-hint" />
             </div>
             <div class="range-wrap">
-              <input type="range" id="revenue-gen-slider" class="range-slider" min="1000" max="250000" step="1000" value="50000" />
+              <input type="range" id="revenue-gen-slider" aria-label="Revenue generated slider" class="range-slider" min="1000" max="250000" step="1000" value="50000" />
             </div>
             <p class="hint" id="rev-hint">Total revenue attributable to this campaign or channel</p>
           </div>
@@ -178,7 +178,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
                 placeholder="e.g. 10000" min="0" />
             </div>
             <div class="range-wrap">
-              <input type="range" id="marketing-cost-slider" class="range-slider" min="500" max="50000" step="500" value="10000" />
+              <input type="range" id="marketing-cost-slider" aria-label="Marketing cost slider" class="range-slider" min="500" max="50000" step="500" value="10000" />
             </div>
           </div>
 
@@ -203,7 +203,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
         </button>
 
         <!-- Result panel -->
-        <div class="result-panel" id="roi-result" aria-live="polite" aria-label="ROI calculation results">
+        <div class="result-panel" id="roi-result" role="region" aria-live="polite" aria-label="ROI calculation results">
           <div class="result-panel__label" id="roi-result-label">Marketing ROI (ROMI)</div>
           <div class="result-panel__primary" id="roi-primary">0%</div>
 
