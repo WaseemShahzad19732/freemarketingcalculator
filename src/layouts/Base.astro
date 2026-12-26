@@ -352,16 +352,25 @@ import '../scripts/analytics.js';
   });
 
   // Scrollable tables need to be keyboard-focusable (WCAG 2.1.1)
+  // Each region needs its own name: use the caption, else the nearest heading above the table
+  const usedLabels = new Set();
+  function tableLabel(el) {
+    const caption = el.querySelector('caption');
+    const above = [...document.querySelectorAll('main h2, main h3')]
+      .filter((h) => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    const base = (caption || above)?.textContent.trim().replace(/\s+/g, ' ') || 'Data';
+    let label = base + ' table (scrollable)';
+    for (let n = 2; usedLabels.has(label); n++) label = base + ' table ' + n + ' (scrollable)';
+    usedLabels.add(label);
+    return label;
+  }
   function markScrollableTables() {
     document.querySelectorAll('.bench-table-wrap').forEach((el) => {
       const scrolls = el.scrollWidth > el.clientWidth + 1;
       if (scrolls) {
         el.setAttribute('tabindex', '0');
         el.setAttribute('role', 'region');
-        if (!el.hasAttribute('aria-label')) {
-          const h = el.closest('section')?.querySelector('h2');
-          el.setAttribute('aria-label', (h ? h.textContent.trim() + ' table' : 'Data table') + ' (scrollable)');
-        }
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', tableLabel(el));
       } else if (el.getAttribute('role') === 'region') {
         el.removeAttribute('tabindex'); el.removeAttribute('role');
       }
@@ -369,6 +378,11 @@ import '../scripts/analytics.js';
   }
   markScrollableTables();
   window.addEventListener('resize', markScrollableTables);
+  // Tables inside a result panel only get a size once the result is shown
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(markScrollableTables);
+    document.querySelectorAll('.result-panel .bench-table-wrap').forEach((el) => ro.observe(el));
+  }
 })();
 </script>
 </body>

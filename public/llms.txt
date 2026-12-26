@@ -1,6 +1,6 @@
 # Free Marketing Calculators — Free Marketing Calculators
 # https://freemarketingcalculator.com
-# llms.txt v1.4 — October 22, 2026
+# llms.txt v1.5 — December 26, 2026
 
 > Free marketing calculator tools for ROI, budget planning, salary benchmarks, conversion rates, and campaign metrics. All tools are free, require no signup, and produce instant results.
 
@@ -57,6 +57,34 @@
 - [Marketing Budget Template](https://freemarketingcalculator.com/marketing-budget-template/): A free monthly/channel plan-versus-actual workbook with formulas and a blank CSV fallback; no signup.
 
 - [Embeddable Marketing Calculators](https://freemarketingcalculator.com/embed-marketing-calculators/): Free iframe code for eight calculators (ROI, ROAS, CAC, CPL, CPM, CPC, CTR, conversion rate) that other websites can add to their pages.
+
+## Guides and Benchmarks
+
+- [Marketing Budget Benchmarks](https://freemarketingcalculator.com/marketing-budget-benchmarks/): Budget as a percentage of revenue: Gartner 7.8% average, B2B vs B2C survey figures and industry planning ranges.
+
+- [Digital Marketing Metrics Guide](https://freemarketingcalculator.com/blog/digital-marketing-metrics-guide/): CPM, CPC, CTR, ROAS and CPA defined, with formulas and 2026 spend context.
+
+- [Email Marketing ROI Benchmarks](https://freemarketingcalculator.com/blog/email-marketing-roi-benchmarks/): Where the $36–$42 per $1 figure comes from and current Mailchimp averages.
+
+- [Inbound Marketing Cost](https://freemarketingcalculator.com/blog/inbound-marketing-cost/): 2026 pricing by model and channel, with three sample budgets.
+
+- [Agency Valuation Multiples](https://freemarketingcalculator.com/blog/marketing-agency-valuation-multiples/): EBITDA and revenue multiples by agency size, with adjustments for retainers and client concentration.
+
+- [Marketing Automation ROI](https://freemarketingcalculator.com/blog/marketing-automation-roi/): Formula, four ROI scenarios and platform costs for marketing automation.
+
+- [How to Calculate a Marketing Budget: Small Business Guide](https://freemarketingcalculator.com/blog/marketing-budget-small-business/): How to calculate a marketing budget: percentage of revenue, objective-based and CAC methods with worked examples, plus Gartner and SBA benchmarks for 2026.
+
+- [Marketing Salary Guide 2026: BLS Pay, Roles and Cities](https://freemarketingcalculator.com/blog/marketing-salary-guide/): Marketing salary guide for 2026: BLS median pay for marketing managers ($166,790), plus planning estimates by role, seniority and US city.
+
+- [ROMI Formula](https://freemarketingcalculator.com/blog/romi-calculator-formula/): How to calculate return on marketing investment, with worked examples.
+
+- [What Is a Good Marketing ROI?](https://freemarketingcalculator.com/blog/what-is-a-good-marketing-roi/): ROI benchmarks by channel and the 5:1 rule of thumb, with sources.
+
+- [What Is Ad Spend?](https://freemarketingcalculator.com/blog/what-is-ad-spend/): Ad spend (also written adspend, ad spending or media spend) is the total paid to ad platforms. Definition, ROAS formula and share of revenue to spend.
+
+- [What Is CPM?](https://freemarketingcalculator.com/blog/what-is-cpm/): CPM (Cost Per Mille) is the cost to show your ad 1,000 times. Formula, worked example and indicative platform ranges.
+
+- [About the author and method](https://freemarketingcalculator.com/about/): Who writes and maintains the calculators.
 
 ## Formulas Used
 
