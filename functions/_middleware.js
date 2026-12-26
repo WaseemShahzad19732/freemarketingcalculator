@@ -23,8 +23,13 @@ export async function onRequest(context) {
   // ── Add security + SEO headers on production ─────────────────────────────
   const newHeaders = new Headers(response.headers);
 
-  // Prevent clickjacking
-  newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
+  // Prevent clickjacking. The /embed/ widget is made for other sites to frame.
+  if (url.pathname.startsWith('/embed/')) {
+    newHeaders.delete('X-Frame-Options');
+    newHeaders.set('X-Robots-Tag', 'noindex');
+  } else {
+    newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
+  }
 
   // Prevent MIME sniffing
   newHeaders.set('X-Content-Type-Options', 'nosniff');
