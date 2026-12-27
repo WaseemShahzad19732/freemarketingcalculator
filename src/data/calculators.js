@@ -36,7 +36,7 @@ export const categories = [
   {
     id: 'roi', icon: 'roi', navName: 'ROI & Performance',
     title: 'ROI & Performance Calculators',
-    subtitle: '8 calculators — measure what your marketing actually returns',
+    subtitle: '9 calculators — measure what your marketing actually returns',
     blurb: 'Measure return on spend and what each customer costs.',
     tools: [
       { href: '/marketing-roi-calculator/', name: 'Marketing ROI Calculator', short: 'ROI', navDesc: 'Return on any campaign', icon: 'trend',
@@ -60,6 +60,9 @@ export const categories = [
       { href: '/marketing-automation-roi-calculator/', name: 'Marketing Automation ROI', short: 'Automation', navDesc: 'Platform payback and lead lift', icon: 'zap',
         desc: 'Time savings, lead lift %, and platform cost. Built for B2B.',
         metric: '544% 3-year ROI (Nucleus)', badge: '' },
+      { href: '/seo-roi-calculator/', name: 'SEO ROI Calculator', short: 'SEO ROI', navDesc: 'Return and payback month', icon: 'trend',
+        desc: 'Return on SEO over 12 to 36 months with gradual traffic growth and a break-even month.',
+        metric: '$111K profit on $72K cost = 54.2%', badge: 'new' },
       { href: '/conversion-rate-calculator/', name: 'Conversion Rate Calculator', short: 'Conversion', navDesc: 'CVR and traffic needed', icon: 'refresh',
         desc: 'CVR, reverse-computed traffic needed for a revenue goal, by channel.',
         metric: '3.5% avg CVR (organic)', badge: '' },
@@ -88,7 +91,7 @@ export const categories = [
   {
     id: 'ads', icon: 'ads', navName: 'Advertising Metrics',
     title: 'Advertising Metric Calculators',
-    subtitle: '9 calculators — the numbers behind every ad platform',
+    subtitle: '10 calculators — the numbers behind every ad platform',
     blurb: 'Price media and compare campaign costs.',
     tools: [
       { href: '/roas-calculator/', name: 'ROAS Calculator', short: 'ROAS', navDesc: 'Revenue per ad dollar', icon: 'target',
@@ -115,6 +118,9 @@ export const categories = [
       { href: '/cost-per-lead-calculator/', name: 'Cost Per Lead Calculator', short: 'CPL', navDesc: 'Lead costs, budgets and targets', icon: 'funnel',
         desc: 'CPL from matched costs and leads, with reverse budget and lead-volume planning.',
         metric: '$3,600 ÷ 120 = $30 CPL', badge: 'new' },
+      { href: '/share-of-voice-calculator/', name: 'Share of Voice Calculator', short: 'Share of voice', navDesc: 'Your share against competitors', icon: 'pieChart',
+        desc: 'Share of ad spend, impressions, mentions, organic traffic or AI answers, plus excess share of voice.',
+        metric: '$30K of $120K = 25% SOV', badge: 'new' },
       { href: '/cpv-calculator/', name: 'CPV Calculator', short: 'CPV', navDesc: 'Cost per video view', icon: 'playCirc',
         desc: 'Cost per video view, spend or views, with view-definition guidance.',
         metric: 'Spend ÷ defined views', badge: '' },

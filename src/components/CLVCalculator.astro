@@ -29,5 +29,9 @@
   .calculator-error { color: #9c2020; font-size: 15px; margin: 0; }
   .calculator-error:empty, [data-clv-cac-result]:empty { display: none; }
   .result-note { margin-top: 16px; font-size: 14px; color: var(--c-on-panel-muted); }
+  /* long form: keep the result in view beside the button. `clip` keeps the rounded corners but, unlike
+     the shared `hidden`, lets the result panel stick; the shared rule also spans only six rows */
+  .calc-card { overflow: clip; }
+  @media (min-width: 1024px) { .calc-card__body > .result-panel { grid-row: 1 / span 20; } }
 </style>
 <script>import '../scripts/clv-calculator.js';</script>

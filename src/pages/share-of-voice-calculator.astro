@@ -1,0 +1,56 @@
+---
+import CalculatorPage from '../components/CalculatorPage.astro';
+import ShareOfVoiceCalculator from '../components/ShareOfVoiceCalculator.astro';
+const faqs = [
+  { q: 'How do you calculate share of voice?', a: 'Divide your brand\'s figure by the total for every brand in the market, then multiply by 100. If you spend $30,000 on ads and the whole market spends $120,000, your share of voice is 25%. Use the same metric, market and time period for every brand.' },
+  { q: 'What is a good share of voice?', a: 'A useful benchmark is your own market share, not a fixed percentage. A share of voice above your market share is called excess share of voice. Nielsen\'s 2009 study of 123 brands linked it with market share growth on average, so a small brand can be doing well at 10%.' },
+  { q: 'What does 100% share of voice mean?', a: 'It means your brand accounts for all of the activity you counted. In practice that nearly always means a competitor is missing from the list. In ad buying, 100% share of voice can also mean one advertiser has bought every impression in a placement for a set time.' },
+  { q: 'What is excess share of voice?', a: 'Excess share of voice, or ESOV, is your share of voice minus your market share. A brand with a 25% share of voice and a 15% market share has an ESOV of 10 points. A negative figure means the brand advertises less than its size would suggest.' },
+  { q: 'Can I calculate share of voice for social media or SEO?', a: 'Yes. For social media, count mentions of each brand in the same period. For SEO, use estimated organic visits for the same keyword list, which you can get from an SEO tool. The formula stays the same, but don\'t add different metrics together.' },
+  { q: 'How do I measure share of voice in AI answers?', a: 'Ask the same set of questions in an AI assistant and count how many answers mention each brand. Divide your mentions by all brand mentions counted. Answers vary from one run to the next, so repeat each question several times and compare results from the same assistant.' },
+];
+---
+<CalculatorPage slug="share-of-voice-calculator" title="Share of Voice Calculator: SOV, Excess SOV and Target" description="Share of voice calculator for ad spend, impressions, mentions, organic traffic or AI answers. Compare up to five competitors and see what your target takes." name="Share of Voice Calculator" intro="Compare your brand with up to five competitors on ad spend, impressions, mentions, organic traffic or AI answers. Add your market share to see excess share of voice, or a target to see what it would take." badges={['Five metrics', 'Up to five competitors', 'No signup']} faqs={faqs} features={['Share of voice from competitor figures or a market total', 'Excess share of voice against market share', 'Amount needed to reach a target share', 'Ad spend, impressions, mentions, organic visits and AI answers']}>
+  <div class="definition-box"><p>Share of voice (SOV) is your brand's part of all the activity in your market, shown as a percentage. It began as a measure of advertising spend and now also covers mentions, search traffic and AI answers. If you need the ad cost behind it, start with the <a href="/cpm-calculator/">CPM calculator</a>.</p></div>
+  <ShareOfVoiceCalculator />
+  <section class="bench-section" aria-labelledby="sov-formula">
+    <h2 id="sov-formula">Share of Voice Formula</h2>
+    <div class="definition-box"><p><strong>Share of voice (%) = your brand's figure ÷ total for all brands × 100</strong></p><p><strong>Excess share of voice (points) = share of voice − market share</strong></p></div>
+    <p>To find what a target takes, the calculator holds competitors level: <strong>amount needed = target ÷ (100 − target) × competitors' total</strong>. The amount is more than the simple gap, because your own increase also makes the market total bigger.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="sov-example">
+    <h2 id="sov-example">Worked Example With Three Competitors</h2>
+    <p>In this made-up market, your brand spends $30,000 a month on ads and three competitors spend $50,000, $25,000 and $15,000. The market total is $120,000.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Brand</th><th scope="col">Monthly ad spend</th><th scope="col">Share of voice</th></tr></thead><tbody>
+      <tr><td>Competitor 1</td><td>$50,000</td><td>41.7%</td></tr>
+      <tr><td>Your brand</td><td>$30,000</td><td>25%</td></tr>
+      <tr><td>Competitor 2</td><td>$25,000</td><td>20.8%</td></tr>
+      <tr><td>Competitor 3</td><td>$15,000</td><td>12.5%</td></tr>
+    </tbody></table></div>
+    <p>With a 15% market share, your excess share of voice is 10 points. Reaching a 30% share of voice would take $38,572 a month, which is $8,572 more. The gap looks like 5% of $120,000, or $6,000, but your extra spend also raises the market total.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="sov-growth">
+    <h2 id="sov-growth">Does Share of Voice Lead to Market Share Growth?</h2>
+    <p>Brands that advertise above their market share have tended to grow, by a small amount. Nielsen studied 123 brands in 30 categories and found that a 10-point gap between share of voice and market share went with 0.5 points of extra market share growth on average.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Type of brand</th><th scope="col">Growth per 10 points of excess share of voice</th></tr></thead><tbody>
+      <tr><td>Average of all brands</td><td>0.5 points</td></tr>
+      <tr><td>Brand leaders</td><td>1.4 points</td></tr>
+      <tr><td>Challenger brands</td><td>0.4 points</td></tr>
+    </tbody></table></div>
+    <p>Source: <a href="https://www.nielsen.com/insights/2009/budgeting-for-the-upturn-does-share-of-voice-matter" target="_blank" rel="noopener noreferrer">Nielsen, 2009</a>. A later <a href="https://www.nielsen.com/insights/2025/what-is-share-voice" target="_blank" rel="noopener noreferrer">Nielsen article from 2025</a> cites Les Binet and Peter Field, who found the same typical gain across 171 campaigns from 1980 to 2010.</p>
+    <p>Both studies cover advertising, mostly from before social media and AI search. That is why the calculator shows a growth figure only when you measure ad spend. Treat it as a historical average, because creative quality, price and distribution also change market share.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="sov-data">
+    <h2 id="sov-data">Where to Get the Numbers for Each Metric</h2>
+    <p>Pick the metric that matches the decision you need to make, then collect it the same way for every brand.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Metric</th><th scope="col">Where to look</th><th scope="col">Main weakness</th></tr></thead><tbody>
+      <tr><td>Ad spend</td><td>Your ad accounts, plus an ad intelligence tool for competitors</td><td>Competitor spend is an estimate</td></tr>
+      <tr><td>Impressions</td><td>Impression share in Google Ads, or a media agency report</td><td>Covers only the auctions or channels you are in</td></tr>
+      <tr><td>Mentions</td><td>A social listening or press monitoring tool</td><td>Counts complaints as well as praise</td></tr>
+      <tr><td>Organic visits</td><td>An SEO tool, using one shared keyword list</td><td>Changes with the keywords you choose</td></tr>
+      <tr><td>AI answers</td><td>A fixed list of questions, asked several times</td><td>Answers vary from run to run</td></tr>
+    </tbody></table></div>
+    <p>If share of voice shows you need to spend more, check that the budget can carry it. The <a href="/marketing-budget-calculator/">marketing budget calculator</a> plans spend from revenue, and the <a href="/marketing-budget-benchmarks/">marketing budget benchmarks</a> show what other companies spend. Sources checked December 27, 2026.</p>
+  </section>
+  <div class="related-box"><p class="related-box__label">Related Calculators</p><div class="link-grid"><a href="/cpm-calculator/" class="link-tile">CPM Calculator →</a><a href="/marketing-budget-calculator/" class="link-tile">Marketing Budget Calculator →</a><a href="/social-media-budget-calculator/" class="link-tile">Social Media Budget Calculator →</a><a href="/seo-roi-calculator/" class="link-tile">SEO ROI Calculator →</a></div></div>
+</CalculatorPage>

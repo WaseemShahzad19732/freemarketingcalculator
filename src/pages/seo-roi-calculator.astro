@@ -1,0 +1,59 @@
+---
+import CalculatorPage from '../components/CalculatorPage.astro';
+import SeoRoiCalculator from '../components/SeoRoiCalculator.astro';
+const faqs = [
+  { q: 'How do you calculate SEO ROI?', a: 'Subtract the total SEO cost from the gross profit that SEO brought in, divide by the total SEO cost and multiply by 100. For example, $39,000 of gross profit on $36,000 of cost is an 8.3% ROI. Count only traffic and sales above what you would have had without the work.' },
+  { q: 'What is a good ROI for SEO?', a: 'Any ROI above 0% on gross profit means SEO paid for itself in the period. First Page Sage, an SEO agency, reports 748% for B2B and 721% for B2C among its own clients from 2020 to 2025. Its worked example divides revenue by spend, so those figures are not comparable with a gross-profit ROI.' },
+  { q: 'How long does SEO take to pay back?', a: 'It depends on how fast traffic grows and what each visit is worth. In the example on this page, $3,000 a month pays back in month 11. In a 2017 video, Google\'s Maile Ohye said SEOs need four months to a year to help a business make improvements and then see the benefit.' },
+  { q: 'Should I use revenue or profit?', a: 'Use gross profit if you want to know whether SEO made money. Revenue ignores the cost of the goods or service you sold, so it makes the return look larger. In this page\'s example, year-one ROI is 116.7% on revenue but only 8.3% on gross profit.' },
+  { q: 'How do I estimate the extra organic visits?', a: 'Take the monthly searches for the keywords you are targeting and multiply by the share of clicks you expect at a realistic position. Search Console shows the click-through rate your own pages already get at each position. Subtract the organic visits you already have, and test a lower figure as well.' },
+  { q: 'What should I include in SEO cost?', a: 'Include agency or freelancer fees, writing, link and PR work, SEO tools, developer time and the hours your own team spends. Put one-off work, such as a technical audit or site migration, in the setup field. Leaving out staff time is a common reason SEO ROI looks better than it is.' },
+];
+---
+<CalculatorPage slug="seo-roi-calculator" title="SEO ROI Calculator: Return, Payback Month and Visits Needed" description="SEO ROI calculator with a traffic ramp-up. See your return over 12, 24 or 36 months, the month SEO pays back, and the visits you need to break even." name="SEO ROI Calculator" intro="Estimate the return on SEO over one, two or three years. The calculator lets traffic build up gradually, then shows the month SEO pays back and the traffic you need to break even." badges={['Traffic builds up over time', 'Sales or lead generation', 'No signup']} faqs={faqs} features={['SEO ROI on gross profit over 12, 24 or 36 months', 'Break-even month', 'Extra visits needed to break even', 'Online sales and lead generation modes']}>
+  <div class="definition-box"><p>SEO ROI is the gross profit from extra organic traffic, minus the SEO cost, divided by that cost. SEO costs start in month one while traffic grows slowly, so the period you choose changes the answer. For other channels, use the <a href="/marketing-roi-calculator/">marketing ROI calculator</a>.</p></div>
+  <SeoRoiCalculator />
+  <section class="bench-section" aria-labelledby="seo-formula">
+    <h2 id="seo-formula">SEO ROI Formula</h2>
+    <div class="definition-box"><p><strong>SEO ROI (%) = (gross profit from SEO − SEO cost) ÷ SEO cost × 100</strong></p><p><strong>Gross profit from SEO = extra organic visits × conversion rate × revenue per customer × gross margin</strong></p></div>
+    <p>The calculator adds up each month separately. With a 12-month build-up, month one gets one twelfth of the extra visits, month six gets half, and month twelve onward gets all of them. The full SEO cost is charged every month.</p>
+    <p>If visitors become leads first, the conversion rate is the visitor-to-lead rate multiplied by the lead-to-customer rate. A 10% lead rate and a 20% close rate give the same result as a 2% sale rate. The <a href="/conversion-rate-calculator/">conversion rate calculator</a> works out either rate from your own counts.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="seo-example">
+    <h2 id="seo-example">Worked Example: The Same SEO Work Over One, Two and Three Years</h2>
+    <p>This made-up store pays $3,000 a month for SEO. It expects 2,000 extra visits a month after 12 months, sells to 2% of visitors, earns $300 per customer and keeps a 50% gross margin.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Period</th><th scope="col">SEO cost</th><th scope="col">Gross profit</th><th scope="col">Left after cost</th><th scope="col">SEO ROI</th></tr></thead><tbody>
+      <tr><td>12 months</td><td>$36,000</td><td>$39,000</td><td>$3,000</td><td>8.3%</td></tr>
+      <tr><td>24 months</td><td>$72,000</td><td>$111,000</td><td>$39,000</td><td>54.2%</td></tr>
+      <tr><td>36 months</td><td>$108,000</td><td>$183,000</td><td>$75,000</td><td>69.4%</td></tr>
+    </tbody></table></div>
+    <p>SEO first covers its own monthly cost in month 6, when gross profit reaches $3,000. It takes until month 11 to earn back the earlier losses. A one-year view makes this work look close to pointless, while a two-year view shows a clear return.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="seo-ramp-speed">
+    <h2 id="seo-ramp-speed">How Much the Build-Up Time Changes SEO ROI</h2>
+    <p>Slower traffic growth lowers the return even when the final traffic is the same. This table keeps the store example and changes only the months needed to reach 2,000 extra visits, measured over 24 months.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Months to full traffic</th><th scope="col">Break-even month</th><th scope="col">24-month gross profit</th><th scope="col">24-month ROI</th></tr></thead><tbody>
+      <tr><td>6</td><td>Month 5</td><td>$129,000</td><td>79.2%</td></tr>
+      <tr><td>12</td><td>Month 11</td><td>$111,000</td><td>54.2%</td></tr>
+      <tr><td>18</td><td>Month 17</td><td>$93,000</td><td>29.2%</td></tr>
+    </tbody></table></div>
+    <p>Plan for the slow case. Ahrefs followed 1 million random web addresses first seen in September 2023 and found that <a href="https://ahrefs.com/blog/how-long-does-it-take-to-rank/" target="_blank" rel="noopener noreferrer">1.74% of new pages reached Google's top 10 within a year</a>. In a separate sample of pages with English content, 6.11% did.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="seo-costs">
+    <h2 id="seo-costs">What SEO Costs: Poll Figures to Start From</h2>
+    <p>Use your real quote or payroll cost if you have one. If you don't, Ahrefs polled SEO service providers about their prices, last updated in August 2024.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Provider</th><th scope="col">Average monthly retainer</th><th scope="col">Average hourly rate</th></tr></thead><tbody>
+      <tr><td>Agency</td><td>$3,209</td><td>$98.90</td></tr>
+      <tr><td>Consultancy</td><td>$3,250</td><td>$171.18</td></tr>
+      <tr><td>Freelancer</td><td>$1,348.63</td><td>$71.59</td></tr>
+    </tbody></table></div>
+    <p>Source: <a href="https://ahrefs.com/blog/seo-pricing" target="_blank" rel="noopener noreferrer">Ahrefs SEO pricing poll</a>. The most common monthly retainer in the poll was lower than these averages, at $501 to $1,000. To see how SEO fits beside your other channels, use the <a href="/digital-marketing-budget-calculator/">digital marketing budget calculator</a>.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="seo-limits">
+    <h2 id="seo-limits">What This Estimate Leaves Out</h2>
+    <p>The model assumes traffic rises in a straight line and then stays level while you keep paying. Real rankings move up and down, and some traffic continues after spending stops, which this calculator does not count. It also treats every extra visit as equally likely to buy.</p>
+    <p>Separate searches for your brand name from other searches before you credit SEO, because many of those visitors already knew you. If customers buy again, enter the figure from the <a href="/customer-lifetime-value-calculator/">customer lifetime value calculator</a> as revenue per customer. For reported returns by channel, see <a href="/blog/what-is-a-good-marketing-roi/">what a good marketing ROI is</a>.</p>
+    <p>Other sources: <a href="https://firstpagesage.com/seo-blog/marketing-roi-by-channel/" target="_blank" rel="noopener noreferrer">First Page Sage, marketing ROI by channel</a> and <a href="https://www.seroundtable.com/google-give-seos-4-12-months-23419.html" target="_blank" rel="noopener noreferrer">Search Engine Roundtable on Google's four-to-twelve-month guidance</a>. Checked December 27, 2026.</p>
+  </section>
+  <div class="related-box"><p class="related-box__label">Related Calculators</p><div class="link-grid"><a href="/marketing-roi-calculator/" class="link-tile">Marketing ROI Calculator →</a><a href="/inbound-marketing-calculator/" class="link-tile">Inbound Marketing Calculator →</a><a href="/conversion-rate-calculator/" class="link-tile">Conversion Rate Calculator →</a><a href="/share-of-voice-calculator/" class="link-tile">Share of Voice Calculator →</a></div></div>
+</CalculatorPage>

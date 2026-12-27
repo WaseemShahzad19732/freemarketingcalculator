@@ -1,0 +1,49 @@
+<div class="calc-card" id="calculator">
+  <div class="calc-card__header"><div><div class="calc-card__title">SEO ROI Calculator</div><div class="calc-card__subtitle">Use the extra traffic SEO adds, not your total traffic</div></div></div>
+  <form class="calc-card__body" data-seo-roi novalidate>
+    <div class="field"><label for="seo-cost">Monthly SEO cost ($)</label><input id="seo-cost" data-field="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 3000" aria-describedby="seo-cost-hint" /><p class="hint" id="seo-cost-hint">Agency or freelancer fees, content, tools and staff time.</p></div>
+    <div class="field"><label for="seo-setup">One-off setup cost ($, optional)</label><input id="seo-setup" data-field="setup" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2000" /></div>
+    <div class="field"><label for="seo-visits">Extra organic visits per month, once traffic levels off</label><input id="seo-visits" data-field="visits" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 2000" aria-describedby="seo-visits-hint" /><p class="hint" id="seo-visits-hint">Visits above what you would get without this work.</p></div>
+    <div class="field"><label for="seo-ramp">Months to reach that traffic</label><input id="seo-ramp" data-field="ramp" type="number" inputmode="numeric" min="1" max="36" step="1" placeholder="e.g. 12" aria-describedby="seo-ramp-hint" /><p class="hint" id="seo-ramp-hint">Traffic rises in equal monthly steps until then. Enter 1 for full traffic from the first month.</p></div>
+    <div class="field"><label for="seo-mode">How visitors become customers</label><select id="seo-mode" data-field="mode"><option value="sales">They buy on the website</option><option value="leads">They become leads first</option></select></div>
+    <div class="field" data-mode-fields="sales"><label for="seo-sale-rate">Visitor-to-sale rate (%)</label><input id="seo-sale-rate" data-field="saleRate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 2" /></div>
+    <div class="field-group" data-mode-fields="leads" hidden>
+      <div class="field"><label for="seo-lead-rate">Visitor-to-lead rate (%)</label><input id="seo-lead-rate" data-field="leadRate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 3" /></div>
+      <div class="field"><label for="seo-close-rate">Lead-to-customer rate (%)</label><input id="seo-close-rate" data-field="closeRate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 20" /></div>
+    </div>
+    <div class="field"><label for="seo-value">Revenue per customer ($)</label><input id="seo-value" data-field="value" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 300" aria-describedby="seo-value-hint" /><p class="hint" id="seo-value-hint">One order, or lifetime revenue if you count repeat purchases.</p></div>
+    <div class="field"><label for="seo-margin">Gross margin (%)</label><input id="seo-margin" data-field="margin" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 50" aria-describedby="seo-margin-hint" /><p class="hint" id="seo-margin-hint">Enter 100 to see a revenue-based ROI.</p></div>
+    <div class="field"><label for="seo-months">Period</label><select id="seo-months" data-field="months"><option value="12">12 months</option><option value="24">24 months</option><option value="36">36 months</option></select></div>
+    <div class="calculator-actions"><button class="btn-calc" type="submit">Calculate</button><button class="btn-reset" type="reset">Reset</button></div>
+    <p class="calculator-error" data-calc-error role="alert"></p>
+    <div class="result-panel" aria-live="polite" aria-atomic="true">
+      <div class="result-panel__label" data-out="label">SEO ROI</div>
+      <div class="result-panel__primary" data-out="roi"></div>
+      <div class="result-verdict" data-out="verdict"></div>
+      <div class="result-panel__grid">
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="cost"></span><span class="result-panel__stat-label">Total SEO cost</span></div>
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="profit"></span><span class="result-panel__stat-label">Gross profit from SEO</span></div>
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="net"></span><span class="result-panel__stat-label">Left after SEO cost</span></div>
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="revenue"></span><span class="result-panel__stat-label">Revenue</span></div>
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="customers"></span><span class="result-panel__stat-label">Customers</span></div>
+        <div class="result-panel__stat"><span class="result-panel__stat-value" data-out="visits"></span><span class="result-panel__stat-label">Extra visits in total</span></div>
+      </div>
+      <p class="result-note" data-out="needed"></p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate. The formula and worked example below remain available.</p></noscript>
+  </form>
+</div>
+<style>
+  [data-mode-fields][hidden] { display: none; }
+  .calculator-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .calculator-actions .btn-calc { flex: 1; margin: 0; }
+  .btn-reset { min-height: 48px; padding: 10px 18px; border: 1px solid var(--c-border); border-radius: 8px; background: var(--c-surface); color: var(--c-heading); cursor: pointer; }
+  .calculator-error { color: #9c2020; font-size: 15px; margin: 0; }
+  .calculator-error:empty { display: none; }
+  .result-note { margin-top: 16px; font-size: 14px; color: var(--c-on-panel-muted); }
+  /* long form: keep the result in view beside the button. `clip` keeps the rounded corners but, unlike
+     the shared `hidden`, lets the result panel stick; the shared rule also spans only six rows */
+  .calc-card { overflow: clip; }
+  @media (min-width: 1024px) { .calc-card__body > .result-panel { grid-row: 1 / span 20; } }
+</style>
+<script>import '../scripts/seo-roi.js';</script>
