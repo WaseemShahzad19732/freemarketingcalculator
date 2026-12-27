@@ -1,6 +1,6 @@
 # Free Marketing Calculators — Free Marketing Calculators
 # https://freemarketingcalculator.com
-# llms.txt v1.5 — December 26, 2026
+# llms.txt v1.6 — December 27, 2026
 
 > Free marketing calculator tools for ROI, budget planning, salary benchmarks, conversion rates, and campaign metrics. All tools are free, require no signup, and produce instant results.
 
@@ -52,6 +52,10 @@
 
 - [Marketing Efficiency Ratio Calculator and Guide](https://freemarketingcalculator.com/blog/marketing-efficiency-ratio/): Total business revenue divided by declared marketing cost or advertising-only spend, with inverse cost share and convention caveats.
 
+- [SEO ROI Calculator](https://freemarketingcalculator.com/seo-roi-calculator/): Gross-profit return on SEO over 12, 24 or 36 months with a gradual traffic build-up, break-even month and the extra visits needed to break even.
+
+- [Share of Voice Calculator](https://freemarketingcalculator.com/share-of-voice-calculator/): Brand share of ad spend, impressions, mentions, organic visits or AI answers against up to five competitors, with excess share of voice and the amount needed to reach a target.
+
 ## Resources
 
 - [Marketing Budget Template](https://freemarketingcalculator.com/marketing-budget-template/): A free monthly/channel plan-versus-actual workbook with formulas and a blank CSV fallback; no signup.
@@ -102,6 +106,9 @@ CPL = Matching lead-generation cost / Recorded leads
 Break-even ROAS (multiplier) = 1 / Contribution margin before ads (decimal)
 Revenue CLV = Average net order value * Purchases per period * Active lifetime in matching periods
 Contribution CLV = Revenue CLV * Contribution margin before acquisition (decimal)
+SEO ROI (%) = (Gross profit from extra organic traffic - SEO cost) / SEO cost * 100
+Share of voice (%) = Brand's figure / Total for all brands * 100
+Excess share of voice (points) = Share of voice - Market share
 MER (revenue-to-cost convention) = Total business revenue / Declared marketing cost
 Email CTR (%) = Unique click recipients / Delivered emails * 100
 CTOR (%) = Unique click recipients / Unique tracked open recipients * 100

@@ -1,4 +1,5 @@
 import { calculateCLV } from './clv-math.js';
+import { revealResult } from './reveal-result.js';
 
 const number = value => value !== 0 && Math.abs(value) < 1e-6 ? value.toExponential(4) : value.toLocaleString('en-US', { maximumFractionDigits: 6 });
 const money = value => Math.abs(value) < 0.01 && value !== 0 ? '$' + number(value) : value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
@@ -38,6 +39,7 @@ for (const form of document.querySelectorAll('form[data-clv-tool]')) {
       set('[data-clv-details]', contribution ? `${money(result.revenue)} revenue × (${number(result.margin)} ÷ 100) = ${money(result.contribution)} contribution before acquisition. Expected lifetime orders: ${number(result.expectedOrders)}.` : `Expected lifetime orders: ${number(result.expectedOrders)}. Revenue has not had variable costs or acquisition costs deducted.`);
       set('[data-clv-cac-result]', result.cac === null ? '' : `At ${money(result.cac)} CAC: contribution CLV:CAC ${result.ratio === null ? 'is undefined because CAC is zero' : '= ' + number(result.ratio) + ':1'}. Contribution less CAC = ${money(result.afterCAC)} before uncounted costs.`);
       panel.classList.add('visible');
+      revealResult(panel);
     } catch (problem) {
       error.textContent = problem.message;
       const element = input(problem.field || 'value') || input('value');

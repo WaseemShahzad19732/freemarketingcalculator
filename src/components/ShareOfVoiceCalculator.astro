@@ -1,0 +1,49 @@
+---
+const rivals = [1, 2, 3, 4, 5];
+const examples = ['50000', '25000', '15000'];
+---
+<div class="calc-card" id="calculator">
+  <div class="calc-card__header"><div><div class="calc-card__title">Share of Voice Calculator</div><div class="calc-card__subtitle">Use one metric, one market and one time period for every brand</div></div></div>
+  <form class="calc-card__body" data-share-of-voice novalidate>
+    <div class="field"><label for="sov-metric">What are you measuring?</label><select id="sov-metric" data-field="metric"><option value="spend">Advertising spend</option><option value="impressions">Impressions</option><option value="mentions">Social or press mentions</option><option value="traffic">Organic search visits</option><option value="ai">Mentions in AI answers</option></select></div>
+    <div class="field"><label for="sov-own">Your brand (<span data-unit>ad spend, $</span>)</label><input id="sov-own" data-field="own" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 30000" /></div>
+    <div class="field"><label for="sov-mode">What do you know about the market?</label><select id="sov-mode" data-field="mode"><option value="competitors">A figure for each competitor</option><option value="total">The total for the whole market</option></select></div>
+    <div class="field-group" data-mode-fields="competitors">
+      {rivals.map((number, index) => (
+        <div class="field"><label for={`sov-rival-${number}`}>Competitor {number} (<span data-unit>ad spend, $</span>){number > 1 && ', optional'}</label><input id={`sov-rival-${number}`} data-field={`rival${number}`} type="number" inputmode="decimal" min="0" step="any" placeholder={examples[index] && `e.g. ${examples[index]}`} /></div>
+      ))}
+    </div>
+    <div class="field" data-mode-fields="total" hidden><label for="sov-total">Total for the whole market, including your brand (<span data-unit>ad spend, $</span>)</label><input id="sov-total" data-field="total" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 120000" /></div>
+    <div class="field"><label for="sov-market-share">Your market share (%, optional)</label><input id="sov-market-share" data-field="marketShare" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 15" aria-describedby="sov-market-share-hint" /><p class="hint" id="sov-market-share-hint">Adds your excess share of voice.</p></div>
+    <div class="field"><label for="sov-target">Target share of voice (%, optional)</label><input id="sov-target" data-field="target" type="number" inputmode="decimal" min="0" max="99" step="any" placeholder="e.g. 30" aria-describedby="sov-target-hint" /><p class="hint" id="sov-target-hint">Shows how much more you need to reach it.</p></div>
+    <div class="calculator-actions"><button class="btn-calc" type="submit">Calculate</button><button class="btn-reset" type="reset">Reset</button></div>
+    <p class="calculator-error" data-calc-error role="alert"></p>
+    <div class="result-panel" aria-live="polite" aria-atomic="true">
+      <div class="result-panel__label">Your share of voice</div>
+      <div class="result-panel__primary" data-out="share"></div>
+      <ul class="sov-list" data-out="list"></ul>
+      <p class="result-note" data-out="excess"></p>
+      <p class="result-note" data-out="growth"></p>
+      <p class="result-note" data-out="target"></p>
+    </div>
+    <noscript><p>Enable JavaScript to calculate. The formula and worked example below remain available.</p></noscript>
+  </form>
+</div>
+<style>
+  [data-mode-fields][hidden] { display: none; }
+  .calculator-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .calculator-actions .btn-calc { flex: 1; margin: 0; }
+  .btn-reset { min-height: 48px; padding: 10px 18px; border: 1px solid var(--c-border); border-radius: 8px; background: var(--c-surface); color: var(--c-heading); cursor: pointer; }
+  .calculator-error { color: #9c2020; font-size: 15px; margin: 0; }
+  .calculator-error:empty, .result-note:empty { display: none; }
+  .result-note { margin-top: 16px; font-size: 14px; color: var(--c-on-panel-muted); }
+  .sov-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+  /* list items are created by the script, so they need global selectors */
+  .sov-list :global(li) { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; }
+  .sov-list :global(.sov-bar) { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: linear-gradient(var(--c-accent), var(--c-accent)) no-repeat 0 0 / var(--share) 100%, rgba(255,255,255,.12); }
+  /* long form: keep the result in view beside the button. `clip` keeps the rounded corners but, unlike
+     the shared `hidden`, lets the result panel stick; the shared rule also spans only six rows */
+  .calc-card { overflow: clip; }
+  @media (min-width: 1024px) { .calc-card__body > .result-panel { grid-row: 1 / span 20; } }
+</style>
+<script>import '../scripts/share-of-voice.js';</script>
