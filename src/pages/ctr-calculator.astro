@@ -23,16 +23,35 @@ const faqs = [
     </tbody></table></div>
     <p>Type <strong>2.5</strong> for 2.5%, rather than 0.025. Expected clicks can be fractional because they are a modeled average. The impressions mode rounds upward to a whole impression; a constant CTR assumption does not guarantee that the target number of clicks will occur.</p>
   </section>
+  <section class="bench-section" aria-labelledby="ctr-how">
+    <h2 id="ctr-how">How Do You Calculate CTR?</h2>
+    <span class="bench-date">Updated January 2027</span>
+    <p>Divide clicks by impressions, then multiply by 100 to get a percentage.</p>
+    <ol class="numbered-steps">
+      <li><strong>Find the impressions.</strong> This is how often the ad or listing was shown, such as 500,000.</li>
+      <li><strong>Find the clicks</strong> for the same ad and the same dates, such as 4,500.</li>
+      <li><strong>Divide and multiply by 100.</strong> 4,500 ÷ 500,000 × 100 = 0.9%.</li>
+    </ol>
+    <p>In Google Sheets or Excel, put clicks in A2 and impressions in B2, enter <code>=A2/B2</code> and format the cell as a percentage. Do not multiply by 100 as well, because the percentage format already does that.</p>
+    <h3>How to Calculate the Average CTR of Several Ads</h3>
+    <p>Add up the clicks and the impressions first, then divide once. Averaging the separate percentages gives a small ad as much weight as a large one.</p>
+    <div class="bench-table-wrap"><table class="bench-table bench-table--compact"><thead><tr><th scope="col">Ad</th><th scope="col">Clicks</th><th scope="col">Impressions</th><th scope="col">CTR</th></tr></thead><tbody>
+      <tr><td>Ad A</td><td>50</td><td>1,000</td><td>5%</td></tr>
+      <tr><td>Ad B</td><td>100</td><td>10,000</td><td>1%</td></tr>
+      <tr><td>Both together</td><td>150</td><td>11,000</td><td>1.36%</td></tr>
+    </tbody></table></div>
+    <p>The simple average of 5% and 1% would be 3%, more than double the real figure.</p>
+  </section>
   <section class="bench-section" aria-labelledby="ctr-vs-conversion">
     <h2 id="ctr-vs-conversion">CTR Versus Conversion Rate</h2>
     <p>CTR asks how many clicks resulted from impressions. Conversion rate asks how many of the relevant visits or interactions produced the defined action. In the example, 90 conversions from 4,500 clicks is a 2% click-to-conversion rate, alongside a 0.9% CTR. They describe different steps of the funnel.</p>
     <p>Use the <a href="/conversion-rate-calculator/">conversion rate calculator</a> for the next step, and the <a href="/cpa-calculator/">CPA calculator</a> to price those conversions. A campaign can earn more clicks while producing less valuable business outcomes.</p>
-    <h3>How to Interpret a Good CTR</h3>
+    <h3>What Is a Good CTR?</h3>
     <p>Compare like-for-like placements and formats, then review conversion quality and cost. Search ads, display placements and organic search listings serve different situations. A broad platform average is not a target for every campaign. Use the <a href="/cpc-calculator/">CPC calculator</a> and your contribution per conversion to connect attention with economics.</p>
   </section>
   <section class="bench-section" aria-labelledby="ctr-email">
     <h2 id="ctr-email">Email CTR and CTOR Use Different Denominators</h2>
-    <p>For an illustrative email with 1,000 deliveries, 60 unique opens and 12 unique clickers, email CTR is 12 ÷ 1,000 = 1.2%; click-to-open rate is 12 ÷ 60 = 20%. Neither should be compared directly with an impressions-based ad rate without explaining the denominator.</p>
+    <p>For an illustrative email with 1,000 deliveries, 60 unique opens and 12 unique clickers, email CTR is 12 ÷ 1,000 = 1.2%; click-to-open rate is 12 ÷ 60 = 20%. Neither should be compared directly with an impressions-based ad rate without explaining the denominator. The <a href="/email-engagement-calculator/">email engagement calculator</a> works out both.</p>
     <p>The <a href="/email-marketing-roi-calculator/">email ROI calculator</a> labels its click input as a percentage of opens. Do not put an email CTR benchmark into that field as if it were CTOR.</p>
     <p class="bench-source">Definitions: <a href="https://support.google.com/google-ads/answer/2615875?hl=en" target="_blank" rel="noopener noreferrer">Google Ads CTR definition</a> and <a href="https://support.google.com/google-ads/answer/2375444?hl=en" target="_blank" rel="noopener noreferrer">click/impression reporting issues</a>. Worked examples are original arithmetic, reviewed October 22, 2026.</p>
   </section>

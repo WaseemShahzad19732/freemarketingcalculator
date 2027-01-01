@@ -333,6 +333,14 @@ main { flex: 1; min-width: 0; }
   background: var(--c-surface); border: 1px solid var(--c-border); color: var(--c-text);
   font-size: 13px; font-weight: 500;
 }
+.bench-section > .bench-table-wrap + p, .bench-section > .bench-source + p, .content-section > .bench-table-wrap + p { margin-top: var(--s-4); }
+.bench-section > p + h3 { margin-top: var(--s-6); margin-bottom: var(--s-2); }
+.badge--date::before, .badge--updated::before {
+  content: ""; width: 13px; height: 13px; flex: none; background: currentColor;
+  -webkit-mask: var(--badge-icon) center / contain no-repeat; mask: var(--badge-icon) center / contain no-repeat;
+}
+.badge--date { --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+.badge--updated { --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6'/%3E%3C/svg%3E"); }
 
 .btn-hero-cta {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
@@ -870,6 +878,9 @@ code { background: var(--c-surface-alt); padding: 2px 6px; border-radius: 4px; f
   .result-panel__grid { grid-template-columns: 1fr; gap: var(--s-3); }
   .formula-box, .definition-box { padding: 18px 20px; }
   .bench-table th, .bench-table td { padding: 12px 14px; }
+  .bench-table--compact { min-width: 0; }
+  .bench-table--compact th, .bench-table--compact td { padding: 12px 8px; }
+  .bench-table--compact th { letter-spacing: 0; }
 }
 
 @media print {

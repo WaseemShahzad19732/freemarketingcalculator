@@ -72,7 +72,7 @@ const breadcrumbSchema = {
     { "@type": "ListItem", "position": 2, "name": "CAC Calculator", "item": "https://freemarketingcalculator.com/cac-calculator/" }
   ]
 };
-const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "description": description, "step": [
+const howToSchema = { "@type": "HowTo", "name": "How to use the CAC Calculator", "description": description, "step": [
 { "@type": "HowToStep", "position": 1, "text": "Enter your total sales and marketing spend for the period." },
 { "@type": "HowToStep", "position": 2, "text": "Enter the number of new customers acquired in that period." },
 { "@type": "HowToStep", "position": 3, "text": "Click Calculate CAC to see your cost per acquisition. Optionally enter monthly revenue per customer and gross margin to see the payback period." }
@@ -184,8 +184,8 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
           <div class="result-verdict" id="cac-payback" style="margin-top: var(--space-2);"></div>
 
           <div class="calc-action-bar">
-            <button type="button" class="btn-tool-action" id="btn-share-link">🔗 Share Calculation Link</button>
-            <button type="button" class="btn-tool-action" id="btn-print-summary">📄 Export Summary PDF</button>
+            <button type="button" class="btn-tool-action" id="btn-share-link">Share Calculation Link</button>
+            <button type="button" class="btn-tool-action" id="btn-print-summary">Export Summary PDF</button>
           </div>
         </div>
       </div>
@@ -307,9 +307,9 @@ import { setupSliderSync, copyShareableURL, parseURLParams, printReport } from '
     countDispEl.textContent = customers.toLocaleString();
     perCustEl.textContent   = `$${cac.toFixed(2)}`;
 
-    if (cac < 50)       verdictEl.textContent = '🟢 Low CAC — excellent unit economics for B2C/eCommerce';
-    else if (cac < 350) verdictEl.textContent = '✅ Healthy CAC — standard range for SMB SaaS and B2B';
-    else                verdictEl.textContent = '📊 High CAC — ensure LTV justifies acquisition cost';
+    if (cac < 50)       verdictEl.textContent = 'Low CAC — excellent unit economics for B2C/eCommerce';
+    else if (cac < 350) verdictEl.textContent = 'Healthy CAC — standard range for SMB SaaS and B2B';
+    else                verdictEl.textContent = 'High CAC — ensure LTV justifies acquisition cost';
 
     const arpu   = parseFloat(arpuInput.value) || 0;
     const margin = parseFloat(marginInput.value) || 0;

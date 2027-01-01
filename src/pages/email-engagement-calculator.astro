@@ -13,7 +13,7 @@ const faqs = [
 <CalculatorPage slug="email-engagement-calculator" title="Email Engagement Calculator: Open Rate, CTR & CTOR" description="Email engagement calculator for open rate, email CTR and click-to-open rate. Use unique recipients, compare denominators and handle missing tracked opens." name="Email Engagement Calculator" intro="Calculate open rate, email click-through rate and click-to-open rate from one campaign. Unique recipient counts keep the denominators clear; zero denominators remain undefined." badges={['Three rates together','Unique recipient counts','No signup']} features={['Open rate','Email CTR','Click-to-open rate','Undefined denominator handling']} faqs={faqs}>
   <div class="definition-box"><p><strong>Click-to-open rate (CTOR)</strong> is unique click recipients divided by unique tracked open recipients, multiplied by 100. Email CTR uses delivered emails as its denominator. Use the <a href="/email-marketing-roi-calculator/">email ROI calculator</a> to connect engagement assumptions with costs and revenue.</p></div>
   <EmailEngagementCalculator />
-  <section class="content-section" aria-labelledby="email-formulas"><h2 id="email-formulas">Email Open Rate, CTR and CTOR Formulas</h2>
+  <section class="content-section" aria-labelledby="email-formulas"><h2 id="email-formulas">How Do You Calculate Open Rate, CTR and CTOR?</h2>
     <p>Each rate answers a different question. Keep one campaign, reporting window and unique-recipient definition across all three inputs.</p>
     <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th>Rate</th><th>Formula</th><th>Denominator</th></tr></thead><tbody><tr><td>Open rate</td><td>Unique open recipients ÷ delivered emails × 100</td><td>Successfully delivered emails</td></tr><tr><td>Email CTR</td><td>Unique click recipients ÷ delivered emails × 100</td><td>Successfully delivered emails</td></tr><tr><td>CTOR</td><td>Unique click recipients ÷ tracked open recipients × 100</td><td>Recipients with tracked opens</td></tr></tbody></table></div>
     <p>The <a href="/ctr-calculator/">ad and search CTR calculator</a> uses impressions instead of email deliveries. Label the denominator whenever sharing a click-through rate.</p>
@@ -22,6 +22,15 @@ const faqs = [
     <p>For an illustrative campaign with 50,000 delivered emails, 20,000 unique open recipients and 1,250 unique click recipients, open rate is 40%, email CTR is 2.5% and CTOR is 6.25%.</p>
     <div class="formula-box"><p>Open rate: 20,000 ÷ 50,000 × 100 = <strong>40%</strong><br />Email CTR: 1,250 ÷ 50,000 × 100 = <strong>2.5%</strong><br />CTOR: 1,250 ÷ 20,000 × 100 = <strong>6.25%</strong></p></div>
     <p>These are original example inputs, rather than industry benchmarks. If 100 of those 1,250 click recipients purchase, the click-to-purchase conversion rate is 8%; it is a separate metric with a separate outcome. The <a href="/conversion-rate-calculator/">conversion rate calculator</a> can calculate that step.</p>
+  </section>
+  <section class="content-section" aria-labelledby="email-which"><h2 id="email-which">Should You Use Click Rate or Click-to-Open Rate?</h2>
+    <span class="bench-date">Updated January 2027</span>
+    <p>Use email click rate to compare campaigns, because its denominator is delivered emails and does not depend on open tracking. Use click-to-open rate to judge the content among people recorded as opening, and read it next to the click rate. In this example, both emails were delivered to 10,000 people.</p>
+    <div class="bench-table-wrap"><table class="bench-table bench-table--compact"><thead><tr><th scope="col">Email</th><th scope="col">Opens</th><th scope="col">Clicks</th><th scope="col">CTR</th><th scope="col">CTOR</th></tr></thead><tbody>
+      <tr><td>A</td><td>4,000</td><td>200</td><td>2%</td><td>5%</td></tr>
+      <tr><td>B</td><td>2,500</td><td>200</td><td>2%</td><td>8%</td></tr>
+    </tbody></table></div>
+    <p>Email B looks better on click-to-open rate, but both emails got the same 200 clicks from the same number of deliveries. B's rate is higher only because fewer opens were recorded. These are example numbers, not benchmarks.</p>
   </section>
   <section class="content-section" aria-labelledby="email-tracking"><h2 id="email-tracking">Read Engagement With Its Tracking Limits</h2>
     <p>Recorded opens are not a direct count of people reading a message. Image loading, privacy protections and automated activity can change what your platform records; use consistent filtering before comparing campaigns.</p>

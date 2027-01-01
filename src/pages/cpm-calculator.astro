@@ -46,7 +46,7 @@ const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [
   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://freemarketingcalculator.com/" },
   { "@type": "ListItem", "position": 2, "name": "CPM Calculator", "item": "https://freemarketingcalculator.com/cpm-calculator/" }
 ]};
-const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "description": description, "step": [
+const howToSchema = { "@type": "HowTo", "name": "How to use the CPM Calculator", "description": description, "step": [
 { "@type": "HowToStep", "position": 1, "text": "Select what you want to calculate: CPM, Total Spend, or Impressions." },
 { "@type": "HowToStep", "position": 2, "text": "Enter the two values you already know." },
 { "@type": "HowToStep", "position": 3, "text": "Click Calculate \u2014 your result appears instantly with a benchmark comparison." }
@@ -247,11 +247,11 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
     <div class="related-box">
       <p style="font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-mid); margin-bottom: var(--space-4);">Related Calculators</p>
       <div class="link-grid">
-        <a href="/cpc-calculator/" class="link-tile">🖱️ CPC Calculator</a>
-        <a href="/digital-marketing-calculator/" class="link-tile">📊 All 5 Metrics at Once</a>
-        <a href="/social-media-budget-calculator/" class="link-tile">📱 Social Media Budget</a>
-        <a href="/marketing-roi-calculator/" class="link-tile">📈 Marketing ROI Calculator</a>
-        <a href="/share-of-voice-calculator/" class="link-tile">📣 Share of Voice Calculator</a>
+        <a href="/cpc-calculator/" class="link-tile">CPC Calculator</a>
+        <a href="/digital-marketing-calculator/" class="link-tile">All 5 Metrics at Once</a>
+        <a href="/social-media-budget-calculator/" class="link-tile">Social Media Budget</a>
+        <a href="/marketing-roi-calculator/" class="link-tile">Marketing ROI Calculator</a>
+        <a href="/share-of-voice-calculator/" class="link-tile">Share of Voice Calculator</a>
       </div>
     </div>
 
@@ -296,12 +296,12 @@ import { validateCalculator } from '../scripts/calc-validation.js';
   }
 
   function getCPMVerdict(cpm) {
-    if (cpm < 2)   return '📡 Very low CPM — likely programmatic/display inventory';
-    if (cpm < 8)   return '✅ Below Facebook average ($7–$11) — good value display buy';
-    if (cpm < 12)  return '✅ Within Facebook/TikTok average range ($7–$12)';
-    if (cpm < 20)  return '🟡 Above display average — check if audience quality justifies cost';
-    if (cpm < 35)  return '🟡 High CPM — typical for YouTube or premium placements';
-    return '⚠️ Very high CPM — typical of LinkedIn ($30–$45) or niche audiences';
+    if (cpm < 2)   return 'Very low CPM — likely programmatic/display inventory';
+    if (cpm < 8)   return 'Below Facebook average ($7–$11) — good value display buy';
+    if (cpm < 12)  return 'Within Facebook/TikTok average range ($7–$12)';
+    if (cpm < 20)  return 'Above display average — check if audience quality justifies cost';
+    if (cpm < 35)  return 'High CPM — typical for YouTube or premium placements';
+    return 'Very high CPM — typical of LinkedIn ($30–$45) or niche audiences';
   }
 
   calcBtn.addEventListener('click', () => {
@@ -327,7 +327,7 @@ import { validateCalculator } from '../scripts/calc-validation.js';
       s1.textContent = '$' + cpm.toFixed(2); l1.textContent = 'CPM rate';
       s2.textContent = fmtNum(imps); l2.textContent = 'Impressions';
       s3.textContent = '$' + (imps > 0 ? spend / imps : cpm / 1000).toFixed(4); l3.textContent = 'Cost per impression';
-      verdict.textContent = '💰 To reach ' + fmtNum(imps) + ' impressions at $' + cpm + ' CPM you need $' + spend.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+      verdict.textContent = 'To reach ' + fmtNum(imps) + ' impressions at $' + cpm + ' CPM you need $' + spend.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
     } else {
       const spend = parseFloat(document.getElementById('im-spend').value) || 0;
       const cpm   = parseFloat(document.getElementById('im-cpm').value) || 0;
@@ -338,7 +338,7 @@ import { validateCalculator } from '../scripts/calc-validation.js';
       s1.textContent = '$' + spend.toLocaleString(); l1.textContent = 'Ad spend';
       s2.textContent = '$' + cpm.toFixed(2); l2.textContent = 'CPM rate';
       s3.textContent = '$' + (imps > 0 ? spend / imps : cpm / 1000).toFixed(4); l3.textContent = 'Cost per impression';
-      verdict.textContent = '📊 $' + spend.toLocaleString() + ' at $' + cpm + ' CPM = ' + fmtNum(imps) + ' impressions';
+      verdict.textContent = '$' + spend.toLocaleString() + ' at $' + cpm + ' CPM = ' + fmtNum(imps) + ' impressions';
     }
     result.classList.add('visible');
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
