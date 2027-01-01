@@ -21,7 +21,7 @@ const faqItems = [
   },
   {
     q: 'How do you calculate Target ROAS?',
-    a: '<strong>Target ROAS = 1 ÷ Gross Margin %</strong>. If your gross profit margin is 25%, your break-even Target ROAS is 1 ÷ 0.25 = 400% (4.0x). Above 4.0x, contribution after advertising is positive only for the costs included in that margin; uncounted overhead can still eliminate profit.'
+    a: '<strong>Target ROAS = 1 ÷ (contribution margin − the share of revenue you want to keep)</strong>, with both written as decimals. With a 40% margin and a goal of keeping 10% of revenue after ads, the target is 1 ÷ (0.40 − 0.10) = 3.33x. Break-even is lower, at 1 ÷ 0.40 = 2.5x, because it keeps nothing. Overhead left out of the margin can still remove the profit.'
   }
 ];
 
@@ -57,7 +57,7 @@ const breadcrumbSchema = {
     { "@type": "ListItem", "position": 2, "name": "ROAS Calculator", "item": "https://freemarketingcalculator.com/roas-calculator/" }
   ]
 };
-const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "description": description, "step": [
+const howToSchema = { "@type": "HowTo", "name": "How to use the ROAS Calculator", "description": description, "step": [
 { "@type": "HowToStep", "position": 1, "text": "Enter your total ad spend." },
 { "@type": "HowToStep", "position": 2, "text": "Enter the revenue generated from those ads." },
 { "@type": "HowToStep", "position": 3, "text": "Click Calculate ROAS to see your return on ad spend as a percentage and multiplier." }
@@ -79,7 +79,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
       </p>
       <div class="meta-badges">
         <span class="badge">✓ Multiplier & % modes</span>
-        <span class="badge">✓ 2026 Benchmarks</span>
+        <span class="badge">✓ Break-even by margin</span>
         <span class="badge">✓ No signup</span>
       </div>
       <a href="#calculator" class="btn-hero-cta">Start Calculating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
@@ -130,7 +130,7 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
 
         <div class="result-panel" id="roas-result" aria-live="polite">
           <div class="result-panel__label">Return on Ad Spend (ROAS)</div>
-          <div class="result-panel__primary" id="roas-primary">400% (4.0x)</div>
+          <div class="result-panel__primary" id="roas-primary">400%</div>
 
           <div class="result-panel__grid">
             <div class="result-panel__stat">
@@ -158,8 +158,8 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
           <div class="result-verdict" id="roas-verdict"></div>
 
           <div class="calc-action-bar">
-            <button type="button" class="btn-tool-action" id="btn-share-link">🔗 Share Calculation Link</button>
-            <button type="button" class="btn-tool-action" id="btn-print-summary">📄 Export Summary PDF</button>
+            <button type="button" class="btn-tool-action" id="btn-share-link">Share Calculation Link</button>
+            <button type="button" class="btn-tool-action" id="btn-print-summary">Export Summary PDF</button>
           </div>
         </div>
       </div>
@@ -182,6 +182,29 @@ const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "descript
     </div>
 
     <p>For total business revenue against a declared marketing-cost scope, use the <a href="/blog/marketing-efficiency-ratio/">MER calculator and guide</a>. Its blended numerator differs from ad-attributed ROAS.</p>
+    <section class="bench-section" aria-labelledby="roas-how">
+      <h2 id="roas-how">How Do You Calculate ROAS?</h2>
+      <p>Divide the revenue your ads brought in by what you spent on those ads. Multiply by 100 to show it as a percentage.</p>
+      <ol class="numbered-steps">
+        <li><strong>Add up ad spend.</strong> Use the media cost for one campaign and one period, such as $5,000 in March.</li>
+        <li><strong>Find the revenue credited to those ads.</strong> Use the same campaign, period and attribution window, such as $20,000.</li>
+        <li><strong>Divide revenue by spend.</strong> $20,000 ÷ $5,000 = 4x, or 400%. Each $1 of advertising came with $4 of revenue.</li>
+      </ol>
+      <p>To combine campaigns, add up all the revenue and all the spend first, then divide. Averaging the separate ROAS figures gives small campaigns too much weight.</p>
+    </section>
+    <section class="bench-section" aria-labelledby="roas-good">
+      <h2 id="roas-good">What Is a Good ROAS for Your Margin?</h2>
+    <span class="bench-date">Updated January 2027</span>
+    <p>A good ROAS is one that leaves profit after product, shipping, fees and ads. The table shows the break-even point at each contribution margin, and the ROAS needed to keep 10% of revenue after advertising.</p>
+      <div class="bench-table-wrap"><table class="bench-table bench-table--compact"><thead><tr><th scope="col">Margin</th><th scope="col">Break-even</th><th scope="col">To keep 10%</th></tr></thead><tbody>
+        <tr><td>20%</td><td>5x</td><td>10x</td></tr>
+        <tr><td>25%</td><td>4x</td><td>6.67x</td></tr>
+        <tr><td>40%</td><td>2.5x</td><td>3.33x</td></tr>
+        <tr><td>60%</td><td>1.67x</td><td>2x</td></tr>
+      </tbody></table></div>
+      <p class="bench-source">Original arithmetic: 1 ÷ (margin − 0.10). These are not industry averages.</p>
+      <p>The same 4x result is a loss at a 20% margin, break-even at 25% and profitable at 40%, before overhead. That is why another company's ROAS is a poor target for yours.</p>
+    </section>
     <section class="bench-section" aria-labelledby="roas-margin"><h2 id="roas-margin">Break-Even ROAS by Contribution Margin</h2><p>Break-even ROAS = 1 ÷ contribution margin before advertising, written as a decimal. These arithmetic scenarios cover only the costs included in the margin. They are not ad-platform or industry averages.</p><div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Contribution margin before ads</th><th scope="col">Break-even revenue return</th></tr></thead><tbody><tr><td>20%</td><td>5x / 500%</td></tr><tr><td>25%</td><td>4x / 400%</td></tr><tr><td>40%</td><td>2.5x / 250%</td></tr><tr><td>60%</td><td>1.67x / about 167%</td></tr></tbody></table></div><p>At 4x ROAS, $1,000 ad spend generates $4,000 revenue. A 25% contribution margin leaves $1,000 before ads, exactly covering the spend. A 20% margin leaves only $800, a $200 shortfall before fixed overhead. Use contribution after product, payment and fulfilment costs; gross margin that excludes these costs can overstate the affordable ad spend.</p><p>Enter your own margin, or build it from revenue, shipping and fees, in the <a href="/break-even-roas-calculator/">break-even ROAS calculator</a>. It shows the threshold for your included costs rather than assuming a universal target.</p></section>
 
     <div class="related-box">
@@ -229,7 +252,7 @@ import { setupSliderSync, copyShareableURL, parseURLParams, printReport } from '
     const mult     = (rev / spend).toFixed(2);
     const netProfit = rev - spend;
 
-    primaryEl.textContent   = `${roasPct.toFixed(0)}% (${mult}x)`;
+    primaryEl.textContent   = `${roasPct.toFixed(0)}%`;
     profitEl.textContent    = (netProfit < 0 ? '-$' : '$') + Math.abs(Math.round(netProfit)).toLocaleString();
     multEl.textContent      = `${mult}x`;
     perDollarEl.textContent  = `$${mult}`;

@@ -56,7 +56,7 @@ const faqItems = [
 const webAppSchema = { "@type": "WebApplication", "name": title, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "creator": { "@id": "https://freemarketingcalculator.com/#org" }, "url": "https://freemarketingcalculator.com/marketing-salary-calculator/", "description": "Estimates marketing salary range by role, seniority level, and US location — covering managers, directors, VPs, CMOs, and channel specialists.", "featureList": ["10 marketing roles", "5 seniority levels", "10 US locations"] };
 const faqSchema = { "@type": "FAQPage", "mainEntity": faqItems.map(i => ({ "@type": "Question", "name": i.q, "acceptedAnswer": { "@type": "Answer", "text": i.a } })) };
 const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://freemarketingcalculator.com/" }, { "@type": "ListItem", "position": 2, "name": "Marketing Salary Calculator", "item": "https://freemarketingcalculator.com/marketing-salary-calculator/" }] };
-const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "description": description, "step": [
+const howToSchema = { "@type": "HowTo", "name": "How to use the Marketing Salary Calculator", "description": description, "step": [
 { "@type": "HowToStep", "position": 1, "text": "Select your marketing role from the dropdown." },
 { "@type": "HowToStep", "position": 2, "text": "Choose your seniority level: Entry, Mid, Senior, Director, or Executive." },
 { "@type": "HowToStep", "position": 3, "text": "Select your US city, or choose National Average or Fully Remote." },
@@ -74,7 +74,7 @@ const locationJSON = JSON.stringify(locationMult);
       <h1 id="page-h1">Marketing Salary Calculator</h1>
       <p class="citation">Estimates marketing salary range by role, seniority level and US location, with a marketing manager salary comparison across 10 US markets. The U.S. Bureau of Labor Statistics reports a $166,790 median for marketing managers (May 2025).</p>
       <div class="meta-badges">
-        <span class="badge">🔄 Updated December 2026</span>
+        <span class="badge badge--updated">Updated December 2026</span>
         <span class="badge">✓ 10 roles covered</span>
         <span class="badge">✓ City-level adjustments</span>
         <span class="badge">✓ No signup</span>
@@ -302,7 +302,7 @@ const locationJSON = JSON.stringify(locationMult);
 
     <!-- TASK 23: Related guide link -->
     <div style="background: var(--teal-faint); border: 1.5px solid rgba(0,196,179,.25); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); margin: var(--space-6) 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: var(--space-3);">
-      <p style="color: var(--navy); font-weight: 600; margin:0; font-size: var(--text-sm);">📖 Marketing Salaries in 2026 — read the full marketing salary guide by role and city →</p>
+      <p style="color: var(--navy); font-weight: 600; margin:0; font-size: var(--text-sm);">Marketing Salaries in 2026 — read the full marketing salary guide by role and city →</p>
       <a href="/blog/marketing-salary-guide/" class="btn-inline">Read now →</a>
     </div>
 
@@ -343,7 +343,7 @@ const locationJSON = JSON.stringify(locationMult);
     document.getElementById('sal-mid').textContent     = '$' + mid + 'K';
     document.getElementById('sal-high').textContent    = '$' + high + 'K';
     const locLabel = document.getElementById('sal-location').options[document.getElementById('sal-location').selectedIndex].text;
-    document.getElementById('sal-verdict').textContent = '📍 ' + locLabel + ' adjustment applied (' + (mult >= 1 ? '+' : '') + Math.round((mult - 1) * 100) + '% vs national average)';
+    document.getElementById('sal-verdict').textContent = '' + locLabel + ' adjustment applied (' + (mult >= 1 ? '+' : '') + Math.round((mult - 1) * 100) + '% vs national average)';
     result.classList.add('visible');
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });

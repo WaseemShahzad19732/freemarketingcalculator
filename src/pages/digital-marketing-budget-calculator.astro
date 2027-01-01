@@ -279,7 +279,7 @@ import { validateCalculator } from '../scripts/calc-validation.js';
     document.getElementById('db-nondigital').textContent = usd(total - annual);
     document.getElementById('db-top').textContent = CHANNELS[topIdx] + ' (' + pct[topIdx] + '%)';
 
-    var verdict = '📊 ' + usd(annual) + ' a year (' + share + '% of ' + usd(total) + ') is ' + usd(monthly) + ' a month for digital.';
+    var verdict = '' + usd(annual) + ' a year (' + share + '% of ' + usd(total) + ') is ' + usd(monthly) + ' a month for digital.';
     if (monthly < 1500) verdict += ' Under $1,500 a month, concentrate on the two or three largest channels instead of funding all six.';
     document.getElementById('db-verdict').textContent = verdict;
 

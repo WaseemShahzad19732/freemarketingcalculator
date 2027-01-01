@@ -27,7 +27,7 @@ const faqItems = [
 const webAppSchema = { "@type": "WebApplication", "name": title, "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "creator": { "@id": "https://freemarketingcalculator.com/#org" }, "url": "https://freemarketingcalculator.com/social-media-budget-calculator/", "description": "Estimates impressions, unique reach and clicks from a monthly social ad budget, by platform and campaign goal, using planning CPMs.", "featureList": ["Platform planning CPMs", "Impressions & reach calculator", "Click estimates by goal"] };
 const faqSchema = { "@type": "FAQPage", "mainEntity": faqItems.map(i => ({ "@type": "Question", "name": i.q, "acceptedAnswer": { "@type": "Answer", "text": i.a } })) };
 const breadcrumbSchema = { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://freemarketingcalculator.com/" }, { "@type": "ListItem", "position": 2, "name": "Social Media Budget Calculator", "item": "https://freemarketingcalculator.com/social-media-budget-calculator/" }] };
-const howToSchema = { "@type": "HowTo", "name": `How to Use ${title}`, "description": description, "step": [
+const howToSchema = { "@type": "HowTo", "name": "How to use the Social Media Budget Calculator", "description": description, "step": [
 { "@type": "HowToStep", "position": 1, "text": "Enter your monthly ad budget." },
 { "@type": "HowToStep", "position": 2, "text": "Select your primary platform." },
 { "@type": "HowToStep", "position": 3, "text": "Choose your campaign goal: awareness, traffic, leads, or conversions." },
@@ -215,7 +215,7 @@ import { validateCalculator } from '../scripts/calc-validation.js';
     document.getElementById('sm-reach').textContent       = reach.toLocaleString();
     document.getElementById('sm-clicks').textContent      = clicks.toLocaleString();
     document.getElementById('sm-cpm-shown').textContent   = '$' + cpm.toFixed(2);
-    document.getElementById('sm-verdict').textContent     = '📊 Budget of $' + budget.toLocaleString() + ' at $' + cpm + ' CPM = ' + Math.round(impressions).toLocaleString() + ' impressions, ~' + reach.toLocaleString() + ' unique users reached';
+    document.getElementById('sm-verdict').textContent     = 'Budget of $' + budget.toLocaleString() + ' at $' + cpm + ' CPM = ' + Math.round(impressions).toLocaleString() + ' impressions, ~' + reach.toLocaleString() + ' unique users reached';
     result.classList.add('visible');
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });

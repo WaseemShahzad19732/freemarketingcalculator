@@ -13,7 +13,7 @@ const faqs = [
 <CalculatorPage slug="break-even-roas-calculator" title="Break-Even ROAS Calculator: Include Your Variable Costs" description="Find break-even ROAS from contribution margin or per-order revenue and variable costs. Includes shipping, fees, a worked example and clear profit limitations." name="Break-Even ROAS Calculator" intro="Find the revenue return needed to cover advertising and your included non-ad costs. Enter a contribution margin or build it from net revenue and per-order costs." badges={['2 input modes', 'Costs and margin shown', 'No signup']} faqs={faqs} features={['Break-even ROAS from contribution margin', 'Per-order revenue and variable cost model', 'ROAS multiplier and percentage', 'Amount available for ads per order']}>
   <BreakEvenROASCalculator />
   <section class="bench-section" aria-labelledby="beroas-formula">
-    <h2 id="beroas-formula">Break-Even ROAS Formula</h2>
+    <h2 id="beroas-formula">How Do You Calculate Break-Even ROAS?</h2>
     <div class="definition-box"><p><strong>Contribution margin before ads = (net revenue − included non-ad costs) ÷ net revenue</strong></p><p><strong>Break-even ROAS = 1 ÷ contribution margin</strong></p><p>Use the decimal margin: 40% = 0.40, so 1 ÷ 0.40 = <strong>2.5× ROAS (250%)</strong>.</p></div>
     <p>The existing <a href="/roas-calculator/">ROAS calculator</a> divides attributed revenue by advertising spend. This tool answers a separate question: how high that ratio needs to be for a declared cost structure. Its threshold is based on the costs you include, rather than a platform average.</p>
   </section>
@@ -24,6 +24,20 @@ const faqs = [
     </tbody></table></div>
     <p>At $40 of ad spend for this order, $100 − $60 − $40 = $0 contribution after advertising. At a 3× actual ROAS, ad spend is about $33.33 and contribution after ads is about $6.67, before any uncounted overhead. These are hypothetical inputs, not a promised campaign result.</p>
     <p>Using product cost alone would give a 60% gross margin and roughly 1.67× break-even ROAS. That smaller threshold would omit $20 of shipping, fees and other variable costs. Use the cost-input mode when the supplied margin does not cover the costs you need.</p>
+  </section>
+  <section class="bench-section" aria-labelledby="beroas-discount">
+    <h2 id="beroas-discount">How Does a Discount Change Break-Even ROAS?</h2>
+    <span class="bench-date">Updated January 2027</span>
+    <p>A discount lowers revenue while most costs stay the same, so the ROAS you need rises quickly. This table takes the $100 order above, with $60 of non-ad costs, and assumes those costs do not change. "Left" is what remains for ads and profit, and break-even ROAS is revenue divided by it.</p>
+    <div class="bench-table-wrap"><table class="bench-table bench-table--compact"><thead><tr><th scope="col">Discount</th><th scope="col">Revenue</th><th scope="col">Left</th><th scope="col">Break-even</th></tr></thead><tbody>
+      <tr><td>None</td><td>$100</td><td>$40</td><td>2.5×</td></tr>
+      <tr><td>10%</td><td>$90</td><td>$30</td><td>3×</td></tr>
+      <tr><td>20%</td><td>$80</td><td>$20</td><td>4×</td></tr>
+      <tr><td>30%</td><td>$70</td><td>$10</td><td>7×</td></tr>
+    </tbody></table></div>
+    <p>Check this before a sale. A campaign that runs at 3× makes money at full price, only breaks even at 10% off and loses money at 20% off.</p>
+    <h3>From Break-Even to a Target ROAS</h3>
+    <p>Break-even keeps nothing. To keep a share of revenue after ads, take that share off the margin first: <strong>target ROAS = 1 ÷ (contribution margin − share to keep)</strong>. With a 40% margin and 10% to keep, the target is 1 ÷ 0.30 = 3.33×. To compare all revenue with all marketing cost, rather than one platform's reported sales, use the <a href="/blog/marketing-efficiency-ratio/">marketing efficiency ratio calculator</a>.</p>
   </section>
   <section class="bench-section" aria-labelledby="beroas-scope">
     <h2 id="beroas-scope">Keep the Revenue and Cost Basis Consistent</h2>

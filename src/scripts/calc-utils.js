@@ -84,9 +84,9 @@ export function copyShareableURL(paramsObj) {
 
   navigator.clipboard.writeText(url.toString()).then(() => {
     document.dispatchEvent(new Event('calculator-share'));
-    showToast('🔗 Calculation link copied to clipboard!');
+    showToast('Calculation link copied to clipboard!');
   }).catch(() => {
-    showToast('🔗 Link updated in browser address bar!');
+    showToast('Link updated in browser address bar!');
   });
 }
 

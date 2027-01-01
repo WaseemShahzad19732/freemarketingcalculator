@@ -23,6 +23,17 @@ const faqs = [
     </tbody></table></div>
     <p>The budget mode assumes the average CPA stays constant. It does not reproduce an ad platform's bidding algorithm. The within-budget mode rounds a fractional modeled count down to whole outcomes; the observed-CPA mode preserves fractional attribution credit.</p>
   </section>
+  <section class="bench-section" aria-labelledby="cpa-how">
+    <h2 id="cpa-how">How Do You Calculate CPA?</h2>
+    <span class="bench-date">Updated January 2027</span>
+    <p>Divide what the campaign cost by the number of conversions it produced. Cost per conversion, cost per action and cost per acquisition all use this same calculation. Only the action being counted changes.</p>
+    <ol class="numbered-steps">
+      <li><strong>Pick one conversion.</strong> Choose a purchase, a signup or a booked call, and do not mix them.</li>
+      <li><strong>Add up the cost.</strong> Use the same campaign and dates, such as $5,000.</li>
+      <li><strong>Divide by the conversions.</strong> $5,000 ÷ 90 = $55.56 per conversion.</li>
+    </ol>
+    <p>You can also get CPA from two numbers in an ad report: cost per click ÷ conversion rate. At $1.11 per click and a 2% conversion rate, CPA is $1.11 ÷ 0.02 = $55.50. So a lower click price or a higher conversion rate both bring CPA down.</p>
+  </section>
   <section class="bench-section" aria-labelledby="cpa-cac-cpl">
     <h2 id="cpa-cac-cpl">CPA, CAC and CPL Answer Different Questions</h2>
     <p>The campaign above records 90 actions. Suppose only 30 are first-time customers, and matched total sales and marketing costs are $6,200 after including other acquisition work. CAC is then $6,200 ÷ 30 ≈ $206.67. That is a different denominator and cost basis from the $55.56 advertising CPA.</p>
@@ -31,9 +42,14 @@ const faqs = [
     <p>For an ad-platform comparison, keep the platform's media-cost scope. For a fully loaded campaign comparison, include the relevant creative, agency and tool costs once. Label the result so an ad-only CPA is not compared directly with a fully loaded one.</p>
   </section>
   <section class="bench-section" aria-labelledby="cpa-target">
-    <h2 id="cpa-target">Set a CPA Ceiling From Your Own Economics</h2>
+    <h2 id="cpa-target">What Target CPA Can You Afford?</h2>
     <p>If each counted action is a new purchase with $40 of contribution before advertising, a $40 ad CPA uses all of that contribution. It leaves nothing for uncounted fixed costs or profit. If the action is a lead, contribution per customer must first be adjusted by the measured lead-to-customer rate.</p>
-    <p>A higher order value or lifetime value does not justify an acquisition cost by itself: specify the contribution, repeat-purchase evidence and payback period. The <a href="/break-even-roas-calculator/">break-even ROAS calculator</a> connects revenue returns with declared variable costs.</p>
+    <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">What you count</th><th scope="col">Highest affordable CPA</th><th scope="col">Example</th></tr></thead><tbody>
+      <tr><td>A sale, breaking even</td><td>Contribution per sale</td><td>$40</td></tr>
+      <tr><td>A sale, keeping some profit</td><td>Contribution per sale − profit to keep</td><td>$40 − $10 = $30</td></tr>
+      <tr><td>A lead, breaking even</td><td>Contribution per customer × lead-to-customer rate</td><td>$400 × 10% = $40</td></tr>
+    </tbody></table></div>
+    <p>A higher order value or lifetime value does not justify an acquisition cost by itself: specify the contribution, repeat-purchase evidence and payback period. The <a href="/customer-lifetime-value-calculator/">customer lifetime value calculator</a> works out contribution from repeat orders, and the <a href="/break-even-roas-calculator/">break-even ROAS calculator</a> connects revenue returns with declared variable costs.</p>
     <p class="bench-source">Definition: <a href="https://support.google.com/google-ads/answer/6396841?hl=en" target="_blank" rel="noopener noreferrer">Google Ads average CPA</a>. Examples are original arithmetic, not industry benchmarks; reviewed October 22, 2026.</p>
   </section>
   <div class="related-box"><p class="related-box__label">Related Calculations</p><div class="link-grid"><a class="link-tile" href="/cac-calculator/">Customer Acquisition Cost →</a><a class="link-tile" href="/cost-per-lead-calculator/">Cost Per Lead →</a><a class="link-tile" href="/digital-marketing-calculator/">All Five Campaign Metrics →</a><a class="link-tile" href="/blog/digital-marketing-metrics-guide/">Marketing Metrics Guide →</a></div></div>
