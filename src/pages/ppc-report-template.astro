@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+
+const title = 'PPC Report Template: Free Excel Workbook With Example';
+const description = 'Free PPC report template in Excel. Paste in your campaigns to get CTR, CPC, CPA and ROAS, changes by period and a one-page report to send. No signup.';
+const url = 'https://freemarketingcalculator.com/ppc-report-template/';
+const faqs = [
+  { q: 'What should a PPC report include?', a: 'Include spend, conversions, cost per conversion (CPA) and return on ad spend (ROAS), each compared with the previous period and with your target. Add results by platform so the reader can see where the money went. Finish with what changed, why it changed and what you will do next.' },
+  { q: 'Is this PPC report template free?', a: 'Yes. Both files download directly, with no account or email address. You can change the layout, add your logo and send the report to clients.' },
+  { q: 'Can I use it as a Google Ads report template?', a: 'Yes. Download your campaign table from Google Ads, then copy the matching columns into the This period sheet and choose Google Ads as the platform. The Report sheet works with one platform or several. Platforms you don\'t use show a dash.' },
+  { q: 'Does it work in Google Sheets?', a: 'The workbook is an Excel file, and Google Sheets can import Excel files. It uses common formulas such as SUM, SUMIF and IF. Check the formulas, drop-down lists and two charts after importing, because formatting can change.' },
+  { q: 'How often should I send a PPC report?', a: 'Monthly suits most accounts, because a month gives enough conversions to compare. Use a weekly check for spend and broken tracking, not for judging CPA. Whatever you choose, compare periods with the same number of days.' },
+  { q: 'Why does CPA look worse in the most recent days?', a: 'Google Ads dates a conversion by the day of the click, and some people convert days or weeks later. Recent clicks have had less time to convert, so their CPA can look too high at first. Check the same period again once your conversion window has passed.' },
+];
+const schema = [
+  { '@type': 'SpreadsheetDigitalDocument', name: 'PPC report template', url, description, dateModified: '2027-01-02', isAccessibleForFree: true, creator: { '@id': 'https://freemarketingcalculator.com/#org' }, encoding: [
+    { '@type': 'MediaObject', name: 'Blank PPC report workbook', contentUrl: 'https://freemarketingcalculator.com/ppc-report-template.xlsx', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    { '@type': 'MediaObject', name: 'Filled-in PPC report example', contentUrl: 'https://freemarketingcalculator.com/ppc-report-example.xlsx', encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+  ] },
+  { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://freemarketingcalculator.com/' },
+    { '@type': 'ListItem', position: 2, name: 'PPC Report Template', item: url },
+  ] },
+];
+const campaigns = [
+  ['Google Ads, brand search', '$900', '90', '$10.00', '$10.00', '12.00x'],
+  ['Google Ads, non-brand search', '$4,200', '84', '$50.00', '$42.22', '2.40x'],
+  ['Google Ads, Performance Max', '$2,400', '56', '$42.86', '$40.82', '2.80x'],
+  ['Microsoft Ads, non-brand search', '$600', '16', '$37.50', '$37.50', '3.20x'],
+  ['Meta Ads, prospecting', '$2,600', '39', '$66.67', '$50.00', '1.80x'],
+  ['Meta Ads, retargeting', '$800', '24', '$33.33', '$33.33', '3.60x'],
+  ['LinkedIn Ads, trade customers', '$500', '1', '$500.00', '$250.00', '0.80x'],
+];
+---
+<Base title={title} description={description} slug="ppc-report-template" schema={schema}>
+  <section class="page-hero" aria-labelledby="ppc-template-h1">
+    <div class="container">
+      <p class="eyebrow">Free Marketing Resource</p>
+      <h1 id="ppc-template-h1">PPC Report Template</h1>
+      <p class="citation">Paste in your campaign figures and get a one-page report with CTR, CPC, CPA, ROAS, results by platform and changes from the previous period. Download it blank, or open the filled-in example first.</p>
+      <div class="meta-badges"><span class="badge">✓ Google, Microsoft, Meta, LinkedIn, TikTok</span><span class="badge">✓ 30 campaigns</span><span class="badge">✓ No signup</span></div>
+      <a href="#downloads" class="btn-hero-cta">Get the Template ↓</a>
+    </div>
+  </section>
+  <div class="container">
+    <section id="downloads" class="bench-section ppc-download" aria-labelledby="ppc-download-heading">
+      <h2 id="ppc-download-heading">Download the PPC Report Template</h2>
+      <div class="ppc-downloads">
+        <a class="ppc-download-link ppc-download-link--primary" href="/ppc-report-template.xlsx" download="ppc-report-template.xlsx">Download Blank Template (.xlsx)</a>
+        <a class="ppc-download-link" href="/ppc-report-example.xlsx" download="ppc-report-example.xlsx">Download Filled-In Example (.xlsx)</a>
+      </div>
+      <p>You fill in the yellow cells and the workbook calculates the rest. To check a single figure without a spreadsheet, use the <a href="/digital-marketing-calculator/">digital marketing calculator</a>.</p>
+      <figure class="ppc-figure">
+        <img src="/ppc-report-example.webp" width="1205" height="1168" loading="lazy" decoding="async" alt="Report sheet of the PPC report example: ten metrics for December against November, a table of results by platform, and three short comments" />
+        <figcaption>The Report sheet from the example file. The store and its figures are made up.</figcaption>
+      </figure>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-includes">
+      <h2 id="ppc-includes">What Is in the Workbook</h2>
+      <p>The workbook has five sheets. Only the Report sheet needs to go to your client or manager, and it prints on one page.</p>
+      <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Sheet</th><th scope="col">What you enter</th><th scope="col">What it calculates</th></tr></thead><tbody>
+        <tr><th scope="row">Start here</th><td>Nothing</td><td>Short instructions</td></tr>
+        <tr><th scope="row">Report</th><td>Client, dates, currency, optional targets and three comments</td><td>Ten metrics, change from the previous period, target check and results by platform</td></tr>
+        <tr><th scope="row">This period</th><td>Platform, campaign, spend, impressions, clicks, conversions and conversion value</td><td>CTR, CPC, conversion rate, CPA and ROAS for each campaign, plus a check for entry mistakes</td></tr>
+        <tr><th scope="row">Previous period</th><td>The same columns for the period you compare with</td><td>The same rates</td></tr>
+        <tr><th scope="row">Trend</th><td>Monthly totals for up to 12 months</td><td>CPC, CPA and ROAS by month, with charts for conversions and CPA</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-how">
+      <h2 id="ppc-how">How to Fill In the PPC Report</h2>
+      <ol class="ppc-steps">
+        <li><strong>Choose two equal periods.</strong> Compare 30 days with 30 days. A 31-day month against a 30-day month shows a rise in spend that isn't real growth.</li>
+        <li><strong>Copy in your campaigns.</strong> Put one campaign on each row of This period and Previous period, and choose its platform from the list.</li>
+        <li><strong>Read the Check column.</strong> It flags rows with no platform, more clicks than impressions, or clicks without spend.</li>
+        <li><strong>Add your targets.</strong> Enter a target CPA, a target ROAS or both on the Report sheet. The <a href="/break-even-roas-calculator/">break-even ROAS calculator</a> gives you the lowest ROAS that covers your costs.</li>
+        <li><strong>Write three comments.</strong> Say what changed, why it changed and what you will do next. Two sentences each is enough.</li>
+      </ol>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-google">
+      <h2 id="ppc-google">Use It as a Google Ads Report Template</h2>
+      <p>Google Ads can export the figures you need. Open your campaign table, set the dates, and show the columns for cost, impressions, clicks, conversions and conversion value. Then choose the download icon above the table and pick a format. Google lists <a href="https://support.google.com/google-ads/answer/2404176?hl=en" target="_blank" rel="noopener noreferrer">CSV, XLSX and Google Sheets among the formats</a>.</p>
+      <p>Copy the numbers into the matching yellow columns. Leave out the export's total row, because the workbook adds its own totals and would count everything twice.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-example">
+      <h2 id="ppc-example">Example: Reading a Finished PPC Report</h2>
+      <p>In the example file, a made-up store spent $12,000 over 30 days, up 17.1% from $10,250. Conversions rose only 3.7%, from 299 to 310, so CPA went from $34.28 to $38.71. That is still under the $40 target, but the campaign rows show where the extra money went.</p>
+      <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Campaign</th><th scope="col">Spend</th><th scope="col">Conversions</th><th scope="col">CPA</th><th scope="col">CPA, previous</th><th scope="col">ROAS</th></tr></thead><tbody>
+        {campaigns.map(row => <tr>{row.map((cell, i) => i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}
+        <tr><th scope="row">Total</th><td><strong>$12,000</strong></td><td><strong>310</strong></td><td><strong>$38.71</strong></td><td><strong>$34.28</strong></td><td><strong>3.12x</strong></td></tr>
+      </tbody></table></div>
+      <p>Two things stand out:</p>
+      <ul>
+        <li><strong>Extra spend bought few extra conversions.</strong> Meta prospecting spent $800 more and gained 3 conversions, which is about $267 for each extra one. The average CPA of $66.67 hides that.</li>
+        <li><strong>Brand search flatters the total.</strong> Without it, CPA is $50.45 instead of $38.71, which is over target. People who search for your brand name often know you already.</li>
+      </ul>
+      <p>One LinkedIn conversion is too few to judge. A single extra sale would halve its CPA from $500 to $250.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-lag">
+      <h2 id="ppc-lag">Why Last Week's CPA Often Looks Too High</h2>
+      <p>Recent results are usually incomplete. Google says it <a href="https://support.google.com/google-ads/answer/9549009?hl=en" target="_blank" rel="noopener noreferrer">reports conversions by the date the ad was clicked</a>, not the date of the sale. Its default <a href="https://support.google.com/google-ads/answer/3123169?hl=en" target="_blank" rel="noopener noreferrer">conversion window for Search and Display campaigns is 30 days</a>, so a click from yesterday can still earn a conversion next month.</p>
+      <p>The spend is already counted, but some of the conversions aren't. Before you call a campaign a failure, note the date you took the figures and check the same period again later. If you need sales by the date they happened, Google Ads has separate "by conv. time" columns. Use one type for both periods.</p>
+      <p>Reporting delays add to this. Google's <a href="https://support.google.com/google-ads/answer/2544985?hl=en" target="_blank" rel="noopener noreferrer">data freshness page</a> lists about 3 hours for its own last-click conversions and up to 24 hours for some conversions imported from Google Analytics.</p>
+    </section>
+
+    <section class="bench-section" aria-labelledby="ppc-metrics">
+      <h2 id="ppc-metrics">Which Number to Put First</h2>
+      <p>Lead with the number your client would act on. The rest of the report explains why it moved.</p>
+      <div class="bench-table-wrap"><table class="bench-table"><thead><tr><th scope="col">Campaign goal</th><th scope="col">Lead with</th><th scope="col">Formula</th><th scope="col">Work it out</th></tr></thead><tbody>
+        <tr><th scope="row">Online sales</th><td>ROAS</td><td>Conversion value ÷ spend</td><td><a href="/roas-calculator/">ROAS calculator</a></td></tr>
+        <tr><th scope="row">Leads</th><td>Cost per lead</td><td>Spend ÷ leads</td><td><a href="/cost-per-lead-calculator/">Cost per lead calculator</a></td></tr>
+        <tr><th scope="row">Sign-ups or bookings</th><td>CPA</td><td>Spend ÷ conversions</td><td><a href="/cpa-calculator/">CPA calculator</a></td></tr>
+        <tr><th scope="row">Website visits</th><td>CPC</td><td>Spend ÷ clicks</td><td><a href="/cpc-calculator/">CPC calculator</a></td></tr>
+        <tr><th scope="row">Awareness</th><td>CPM</td><td>Spend ÷ impressions × 1,000</td><td><a href="/cpm-calculator/">CPM calculator</a></td></tr>
+      </tbody></table></div>
+      <p>Be careful when you add platforms together. Google Ads and Meta Ads can both claim the same sale, so the combined conversions can be higher than your real orders. Compare the total with your shop or CRM before you send the report.</p>
+      <p class="bench-source">Google Ads Help pages checked January 2, 2027. The workbook and the example figures are our own.</p>
+    </section>
+
+    <div class="related-box"><p class="related-box__label">Related Tools</p><div class="link-grid"><a class="link-tile" href="/marketing-budget-template/">Marketing Budget Template →</a><a class="link-tile" href="/digital-marketing-calculator/">Digital Marketing Calculator →</a><a class="link-tile" href="/blog/digital-marketing-metrics-guide/">Digital Marketing Metrics Guide →</a><a class="link-tile" href="/ctr-calculator/">CTR Calculator →</a></div></div>
+    <FAQ items={faqs} title="PPC Report Template — FAQ" />
+  </div>
+</Base>
+
+<style>
+  .ppc-download { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); padding: 28px; margin-top: var(--s-7); }
+  .ppc-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+  .ppc-download-link { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 20px; border: 1px solid var(--c-border); border-radius: var(--r-btn); font-weight: 600; text-decoration: none; color: var(--c-heading); background: var(--c-surface); }
+  .ppc-download-link--primary { background: var(--c-accent); color: var(--c-on-accent); border-color: var(--c-accent); }
+  .ppc-download-link:hover { border-color: var(--c-link); text-decoration: underline; }
+  .ppc-download-link:focus-visible { outline: 3px solid var(--c-link); outline-offset: 3px; }
+  .ppc-figure { margin: 24px 0 0; }
+  .ppc-figure img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--c-border); border-radius: var(--r-card); }
+  .ppc-figure figcaption { margin-top: 8px; font-size: 14px; color: var(--c-muted); }
+  .ppc-steps { padding-left: 24px; }
+  .ppc-steps li { padding-left: 5px; margin: 12px 0; }
+  .bench-section > p { margin: 14px 0; }
+  .bench-section > ul { margin: 14px 0; padding-left: 24px; display: grid; gap: 10px; }
+  .bench-section .bench-table-wrap { margin: 18px 0; }
+  .bench-table th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: var(--c-heading); min-width: 130px; white-space: normal; }
+  @media (max-width: 640px) { .ppc-download { padding: 20px; } .ppc-downloads { flex-direction: column; } .ppc-download-link { width: 100%; text-align: center; } }
+</style>

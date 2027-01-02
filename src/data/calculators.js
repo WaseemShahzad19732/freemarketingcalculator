@@ -145,6 +145,7 @@ export const categories = [
 export const calculatorCount = categories.reduce((n, c) => n + c.tools.length, 0);
 
 export const guides = [
+  { href: '/ppc-report-template/', name: 'PPC Report Template', tag: 'Free download', desc: 'Excel workbook that turns campaign figures into a one-page report, with a filled-in example.' },
   { href: '/marketing-budget-template/', name: 'Marketing Budget Template', tag: 'Free download', desc: 'Editable monthly plan-versus-actual workbook with channel summaries and a CSV fallback.' },
   { href: '/blog/marketing-efficiency-ratio/', name: 'Marketing Efficiency Ratio', tag: 'Metrics', desc: 'MER, inverse spend share and blended ROAS with a calculator and worked cost examples.' },
   { href: '/marketing-budget-benchmarks/', name: 'Marketing Budget Benchmarks', tag: 'Benchmarks', desc: 'Budget as a percentage of revenue: Gartner 7.8% average, B2B vs B2C survey figures and industry planning ranges.' },
