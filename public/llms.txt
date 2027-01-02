@@ -1,6 +1,6 @@
 # Free Marketing Calculators — Free Marketing Calculators
 # https://freemarketingcalculator.com
-# llms.txt v1.6 — December 27, 2026
+# llms.txt v1.7 — January 2, 2027
 
 > Free marketing calculator tools for ROI, budget planning, salary benchmarks, conversion rates, and campaign metrics. All tools are free, require no signup, and produce instant results.
 
@@ -59,6 +59,8 @@
 ## Resources
 
 - [Marketing Budget Template](https://freemarketingcalculator.com/marketing-budget-template/): A free monthly/channel plan-versus-actual workbook with formulas and a blank CSV fallback; no signup.
+
+- [PPC Report Template](https://freemarketingcalculator.com/ppc-report-template/): A free Excel workbook that calculates CTR, CPC, CPA and ROAS by campaign and platform, compares two periods and prints a one-page report; includes a filled-in example.
 
 - [Embeddable Marketing Calculators](https://freemarketingcalculator.com/embed-marketing-calculators/): Free iframe code for eight calculators (ROI, ROAS, CAC, CPL, CPM, CPC, CTR, conversion rate) that other websites can add to their pages.
 
